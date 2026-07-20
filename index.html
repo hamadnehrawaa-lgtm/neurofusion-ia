@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="NeuroFusion — AI-powered preventive intelligence for neurological and cardiovascular health awareness.">
+  <meta name="theme-color" content="#05070b">
+  <meta property="og:title" content="NeuroFusion">
+  <meta property="og:description" content="Try the interactive NeuroFusion AI Watch and clinical dashboard simulation.">
+  <title>NeuroFusion — Interactive AI Watch Simulator</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNTA3MGIiLz48cGF0aCBkPSJNMTMgMzNoMTBsNC0xMCA3IDIyIDYtMTVoMTEgTTIyIDE1Yy03IDEtMTIgNi0xMiAxMyAwIDUgMiA5IDcgMTEtMiA3IDMgMTMgMTAgMTQgMiA0IDYgNiAxMCA0VjhjLTctMi0xMyAxLTE1IDdaIE00MiAxNWM3IDEgMTIgNiAxMiAxMyAwIDUtMiA5LTcgMTEgMiA3LTMgMTMtMTAgMTQtMiA0LTYgNi0xMCA0VjhjNy0yIDEzIDEgMTUgN1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ZmZjZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" type="image/svg+xml">
+  <style>
+
+:root{
+  --ink:#05070b;--ink-2:#090d12;--ink-3:#10161d;--paper:#eef5f1;--muted:#91a09a;
+  --line:rgba(226,255,241,.12);--mint:#a8ffcf;--mint-2:#6ee7b7;--cyan:#8cecff;
+  --glow:0 0 80px rgba(168,255,207,.16);--shadow:0 40px 120px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+body[dir=rtl]{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+canvas#particleCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-3;opacity:.56}
+.grain{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")}
+.container{width:min(1220px,calc(100% - 44px));margin:auto}
+.site-header{position:fixed;z-index:50;top:18px;left:50%;width:min(1220px,calc(100% - 32px));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 16px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(7,10,14,.68);backdrop-filter:blur(20px);box-shadow:0 15px 55px rgba(0,0,0,.24)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(168,255,207,.24);border-radius:12px;background:rgba(168,255,207,.055)}
+.brand-mark svg{width:28px;fill:none;stroke:var(--mint);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.brand-type strong,.brand-type small{display:block}.brand-type strong{font-size:.95rem}.brand-type small{font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:#71827b}
+.desktop-nav{display:flex;gap:30px}.desktop-nav a{font-size:.82rem;color:#9ba9a3;transition:.2s}.desktop-nav a:hover{color:white}
+.header-actions{display:flex;align-items:center;gap:9px}.lang-toggle,.menu-toggle{border:0;background:transparent;color:var(--paper);cursor:pointer}.lang-toggle{font-size:.75rem;color:var(--mint)}
+.header-cta{padding:10px 16px;border-radius:11px;background:var(--paper);color:#07100b;font-size:.75rem;font-weight:800}
+.menu-toggle{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:11px}.menu-toggle span{display:block;width:16px;height:1px;background:white;margin:5px auto}
+.mobile-panel{display:none;position:fixed;z-index:49;top:90px;left:16px;right:16px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#0a0f14;box-shadow:var(--shadow)}.mobile-panel.open{display:grid}.mobile-panel a{padding:13px;color:#b8c3be;border-bottom:1px solid rgba(255,255,255,.06)}
+.hero{position:relative;min-height:100vh;display:grid;align-items:center;padding:150px 0 70px;overflow:hidden}
+.hero-radial{position:absolute;width:900px;height:900px;right:-220px;top:-130px;border-radius:50%;background:radial-gradient(circle,rgba(168,255,207,.14),rgba(140,236,255,.05) 32%,transparent 70%);filter:blur(3px)}
+.hero-grid{width:min(1320px,calc(100% - 44px));margin:auto;display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid rgba(168,255,207,.15);border-radius:999px;background:rgba(168,255,207,.035);font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:#b3c2bb}.live-dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 6px rgba(168,255,207,.08);animation:live 1.8s infinite}@keyframes live{50%{box-shadow:0 0 0 11px rgba(168,255,207,0)}}
+.hero h1{margin:28px 0 24px;font-size:clamp(4rem,7.6vw,8.1rem);line-height:.86;letter-spacing:-.075em;max-width:930px}.hero h1 span{display:block}.hero-accent{color:var(--mint)}
+.hero-copy>p{max-width:680px;color:#9eaaa4;font-size:1.05rem;line-height:1.75}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 48px}.primary-action,.secondary-action{min-height:54px;padding:0 22px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:22px;font-weight:800}.primary-action{background:var(--mint);color:#05110a;box-shadow:0 20px 55px rgba(168,255,207,.16)}.primary-action:hover{transform:translateY(-2px)}.secondary-action{border:1px solid var(--line);color:#c5d0cb;background:rgba(255,255,255,.018)}
+.hero-proof{display:flex;gap:40px;flex-wrap:wrap}.hero-proof div{display:grid;gap:1px}.hero-proof strong{font-size:1.05rem}.hero-proof span{color:#6e7d77;font-size:.66rem}
+.hero-object{position:relative;min-height:640px;display:grid;place-items:center;perspective:1100px}
+.orbit{position:absolute;border:1px solid rgba(168,255,207,.14);border-radius:50%;animation:rotate 22s linear infinite}.orbit-1{width:420px;height:420px}.orbit-2{width:550px;height:550px;animation-direction:reverse;animation-duration:30s}.orbit-3{width:660px;height:660px;opacity:.4}@keyframes rotate{to{transform:rotate(360deg)}}
+.device-shell{position:relative;width:300px;height:500px;padding:13px;border-radius:58px;background:linear-gradient(150deg,#2f3736,#080b0e 45%,#232d2a);box-shadow:0 70px 130px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.1);transform:rotateY(-12deg) rotateX(6deg) rotateZ(-5deg);transition:transform .15s;z-index:3}
+.device-glass{height:100%;border-radius:46px;padding:24px 20px;background:radial-gradient(circle at 50% 0,rgba(168,255,207,.15),transparent 35%),#06100c;border:1px solid rgba(168,255,207,.14);overflow:hidden}.device-topbar{display:flex;justify-content:space-between;color:#63736d;font-size:.65rem}.nf-mini{color:var(--mint);font-weight:900}.device-label{text-align:center;margin-top:43px;font-size:.54rem;letter-spacing:.2em;color:var(--mint)}.device-score{text-align:center;margin-top:12px}.device-score small,.device-score strong,.device-score span{display:inline-block}.device-score small{display:block;color:#687a72;font-size:.68rem}.device-score strong{font-size:5.6rem;line-height:1;letter-spacing:-.06em}.device-score span{color:var(--mint);font-size:1rem}
+.signal-wave{width:100%;height:90px;margin-top:24px}.signal-wave polyline{fill:none;stroke:var(--mint);stroke-width:3;filter:drop-shadow(0 0 7px rgba(168,255,207,.7))}
+.device-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}.device-metrics div{padding:12px 4px;border:1px solid rgba(168,255,207,.1);border-radius:13px;text-align:center;background:rgba(255,255,255,.012)}.device-metrics small,.device-metrics strong,.device-metrics span{display:block}.device-metrics small,.device-metrics span{font-size:.5rem;color:#66746f}.device-metrics strong{font-size:.88rem;margin:3px 0}
+.float-chip{position:absolute;z-index:4;min-width:190px;padding:13px 15px;border:1px solid rgba(168,255,207,.15);border-radius:14px;background:rgba(10,16,15,.72);backdrop-filter:blur(16px);box-shadow:0 25px 60px rgba(0,0,0,.3)}.float-chip span,.float-chip b{display:block}.float-chip span{font-size:.68rem;color:#72817a}.float-chip b{font-size:.78rem}.chip-a{left:0;top:160px}.chip-b{right:-10px;top:280px}.chip-c{left:20px;bottom:75px}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:13px;color:#52615a;font-size:.62rem;text-transform:uppercase;letter-spacing:.14em}.scroll-cue i{display:block;width:34px;height:1px;background:#52615a}
+.manifesto{position:relative;padding:120px 0;border-top:1px solid rgba(255,255,255,.07);background:#06090d}.manifesto-line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(168,255,207,.16),transparent)}.manifesto-grid{display:grid;grid-template-columns:.35fr 1fr;gap:70px}.section-index{font-size:.68rem;color:#64726c;text-transform:uppercase;letter-spacing:.13em}.manifesto-lead{margin:0;font-size:clamp(2.5rem,5vw,5.4rem);line-height:1.03;letter-spacing:-.05em;max-width:1000px}.manifesto-sub{max-width:760px;margin:34px 0 0;color:#8f9e98;font-size:1.08rem;line-height:1.8}
+.story-section{padding:120px 0;background:#080c11}.story-intro{display:grid;grid-template-columns:.35fr 1fr;gap:70px;align-items:start;margin-bottom:60px}.story-intro h2{margin:0;font-size:clamp(2.7rem,5.5vw,5.6rem);line-height:1.02;letter-spacing:-.055em;max-width:980px}.story-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.story-card{min-height:390px;padding:26px;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:linear-gradient(160deg,rgba(20,27,34,.72),rgba(9,13,18,.8));position:relative;overflow:hidden}.story-card>span{color:var(--mint);font-size:.65rem}.story-card h3{font-size:1.35rem;margin:24px 0 10px}.story-card p{color:#85938d;line-height:1.7}.story-visual{position:absolute;left:26px;right:26px;bottom:22px;height:130px}.visual-signal{display:flex;align-items:end;gap:10px}.visual-signal i{width:14px;border-radius:12px;background:linear-gradient(var(--mint),rgba(168,255,207,.05));height:28%}.visual-signal i:nth-child(2){height:72%}.visual-signal i:nth-child(3){height:42%}.visual-signal i:nth-child(4){height:95%}.visual-baseline:before,.visual-baseline:after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.08)}.visual-baseline:before{top:30%}.visual-baseline:after{top:70%}.visual-baseline i{position:absolute;left:0;right:0;top:53%;height:2px;background:var(--mint);transform:rotate(-4deg);box-shadow:0 0 14px var(--mint)}.visual-baseline b{position:absolute;left:67%;top:36%;width:13px;height:13px;border:2px solid var(--mint);border-radius:50%}.visual-clock{display:grid;place-items:center}.visual-clock:before{content:"";width:105px;height:105px;border-radius:50%;border:10px solid rgba(168,255,207,.08);border-top-color:var(--mint);transform:rotate(25deg)}.visual-clock i{position:absolute;width:2px;height:38px;background:var(--mint);transform:translateY(-10px)}
+.experience{position:relative;padding:130px 0;background:#05070b;overflow:hidden}.experience-bg{position:absolute;left:-15%;right:-15%;top:10%;height:500px;background:radial-gradient(ellipse,rgba(168,255,207,.1),transparent 65%)}.experience-heading{display:grid;grid-template-columns:.35fr 1fr;gap:70px;position:relative}.experience-heading h2{font-size:clamp(2.7rem,5.6vw,5.7rem);line-height:1.01;letter-spacing:-.055em;margin:0}.experience-heading p{color:#7e8c86}.experience-shell{position:relative;margin-top:60px;min-height:700px;display:grid;grid-template-columns:190px 1fr;border:1px solid rgba(255,255,255,.1);border-radius:28px;overflow:hidden;background:rgba(8,13,18,.86);box-shadow:var(--shadow)}.experience-nav{padding:20px 14px;border-right:1px solid rgba(255,255,255,.07);background:#0b1117;display:flex;flex-direction:column;gap:8px}.experience-logo{width:50px;height:50px;display:grid;place-items:center;border-radius:14px;background:var(--mint);color:#06100b;font-weight:900;margin:0 8px 28px}.experience-tab{display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#788780;padding:13px;border-radius:11px;cursor:pointer;text-align:left}.experience-tab.active,.experience-tab:hover{background:rgba(168,255,207,.07);color:white}.experience-main{padding:28px}.dashboard-header,.panel-heading,.confidence-line{display:flex;align-items:center;justify-content:space-between;gap:18px}.dashboard-header small{color:#66736d;font-size:.6rem;letter-spacing:.17em}.dashboard-header h3{margin:5px 0 0;font-size:1.8rem}.demo-status{display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(168,255,207,.16);border-radius:999px;color:#a6b3ad;font-size:.68rem}.demo-status i{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:27px 0}.metric-card{padding:20px;border:1px solid rgba(255,255,255,.07);border-radius:17px;background:rgba(255,255,255,.015)}.metric-card small,.metric-card span{display:block;color:#6f7e78}.metric-card strong{display:block;font-size:1.65rem;margin:7px 0}.metric-card span{font-size:.67rem;color:var(--mint)}
+.dashboard-grid{display:grid;grid-template-columns:1fr 270px;gap:14px}.trend-panel,.insight-panel{border:1px solid rgba(255,255,255,.07);border-radius:19px;background:rgba(255,255,255,.012)}.trend-panel{padding:22px}.panel-heading small{display:block;color:#68766f;font-size:.65rem}.panel-heading>span{padding:6px 10px;border-radius:999px;background:rgba(168,255,207,.08);color:var(--mint);font-size:.65rem}.trend-chart{width:100%;height:300px;margin-top:16px}.chart-guides line{stroke:rgba(255,255,255,.07)}.chart-area{fill:url(#areaFill)}.chart-stroke{fill:none;stroke:var(--mint);stroke-width:4;filter:drop-shadow(0 0 6px rgba(168,255,207,.45))}.day-labels{display:flex;justify-content:space-between;color:#4f5d57;font-size:.62rem}.insight-panel{padding:22px}.insight-top{display:flex;align-items:center;gap:10px}.insight-top span{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:rgba(168,255,207,.08);color:var(--mint);font-weight:900}.insight-top small{color:#77847e}.insight-score{text-align:center;margin:32px 0 25px}.insight-score strong{font-size:4.8rem;letter-spacing:-.06em}.insight-score>div span{color:var(--mint)}.insight-score small{display:block;color:#67746e}.insight-panel p{color:#8a9791;font-size:.84rem;line-height:1.7}.confidence-line{font-size:.68rem;color:#6b7872}.confidence-line b{color:var(--mint)}.confidence-track{height:6px;border-radius:8px;background:rgba(255,255,255,.06);margin-top:8px}.confidence-track i{display:block;width:88%;height:100%;background:linear-gradient(90deg,var(--mint),var(--cyan));border-radius:8px}.medical-note{text-align:center;color:#68756f;font-size:.72rem;margin-top:16px}
+.technology{padding:130px 0;background:#080c11;border-top:1px solid rgba(255,255,255,.07)}.technology-head{display:grid;grid-template-columns:.35fr 1fr;gap:70px}.technology-head h2{margin:0;font-size:clamp(2.7rem,5.5vw,5.6rem);line-height:1.02;letter-spacing:-.055em}.capability-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:65px}.capability{padding:24px;border:1px solid rgba(255,255,255,.08);border-radius:20px;background:rgba(255,255,255,.015);min-height:350px}.capability-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(168,255,207,.07);color:var(--mint);font-weight:900}.capability>span{display:block;margin-top:55px;color:#58665f;font-size:.62rem}.capability h3{margin:9px 0 10px}.capability p{color:#83918b;font-size:.85rem;line-height:1.7}.capability ul{display:flex;gap:6px;flex-wrap:wrap;padding:0;list-style:none;margin-top:20px}.capability li{padding:5px 8px;border:1px solid rgba(255,255,255,.07);border-radius:999px;color:#6b7973;font-size:.6rem}
+.architecture{margin-top:20px;padding:26px;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:rgba(255,255,255,.015)}.architecture-title small,.architecture-title strong{display:block}.architecture-title small{color:var(--mint);font-size:.6rem;letter-spacing:.16em}.architecture-title strong{margin-top:6px}.architecture-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:12px;margin-top:24px}.architecture-flow>i{color:#58665f}.arch-node{padding:18px;border:1px solid rgba(255,255,255,.07);border-radius:14px;background:#0b1117}.arch-node.active{border-color:rgba(168,255,207,.3);box-shadow:var(--glow)}.arch-node small,.arch-node strong{display:block}.arch-node small{color:#68766f;font-size:.55rem;letter-spacing:.13em}.arch-node strong{font-size:.7rem;margin-top:7px}
+.use-cases{padding:130px 0;background:#05070b}.use-case-heading{display:grid;grid-template-columns:.35fr 1fr;gap:70px}.use-case-heading h2{margin:0;font-size:clamp(2.7rem,5.5vw,5.6rem);line-height:1.02;letter-spacing:-.055em}.use-case-list{margin-top:65px;border-top:1px solid rgba(255,255,255,.08)}.use-case{display:grid;grid-template-columns:90px 1fr 270px;align-items:center;gap:25px;min-height:250px;border-bottom:1px solid rgba(255,255,255,.08)}.use-case-number{color:#56645d;font-size:.72rem}.use-case-copy small{color:var(--mint);font-size:.58rem;letter-spacing:.14em}.use-case-copy h3{font-size:2rem;margin:10px 0}.use-case-copy p{max-width:670px;color:#7f8c86}.use-case-art{height:170px;position:relative;display:grid;place-items:center}.art-neural span{width:90px;height:110px;border:2px solid var(--mint);border-radius:48% 52% 45% 55%;box-shadow:0 0 30px rgba(168,255,207,.15)}.art-neural i,.art-neural b{position:absolute;width:120px;height:1px;background:var(--mint)}.art-neural i{transform:rotate(28deg)}.art-neural b{transform:rotate(-28deg)}.art-wave span{width:170px;height:2px;background:linear-gradient(90deg,transparent,var(--mint),transparent)}.art-wave i{position:absolute;width:14px;height:55px;border-left:3px solid var(--mint);transform:skew(-20deg)}.art-heart span{font-size:4.4rem;color:#ff7d9c;filter:drop-shadow(0 0 22px rgba(255,125,156,.3))}.art-heart i{position:absolute;width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--mint),transparent)}
+.roadmap{padding:130px 0;background:#080c11;border-top:1px solid rgba(255,255,255,.07)}.roadmap-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:80px}.roadmap-copy h2{font-size:clamp(2.7rem,5vw,5rem);line-height:1.03;letter-spacing:-.05em;margin:28px 0 20px}.roadmap-copy p{color:#7e8b85}.roadmap-timeline{display:grid;gap:12px}.timeline-item{display:grid;grid-template-columns:55px 1fr auto;align-items:center;gap:18px;padding:23px;border:1px solid rgba(255,255,255,.07);border-radius:18px;background:rgba(255,255,255,.012)}.timeline-item.current{border-color:rgba(168,255,207,.25);background:linear-gradient(90deg,rgba(168,255,207,.06),rgba(255,255,255,.012))}.timeline-item>span{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.08);border-radius:13px;color:#63716b}.timeline-item small{color:var(--mint);font-size:.55rem;letter-spacing:.14em}.timeline-item h3{margin:4px 0}.timeline-item p{margin:0;color:#7a8781;font-size:.82rem}.timeline-item>b{font-size:.62rem;color:#6a7872}.timeline-item.current>b{color:var(--mint)}
+.trust{padding:115px 0;background:#05070b}.trust-inner{padding:50px;border:1px solid rgba(168,255,207,.16);border-radius:26px;background:radial-gradient(circle at 0 0,rgba(168,255,207,.08),transparent 34%),rgba(255,255,255,.012)}.trust-inner>div:first-child{display:flex;align-items:end;justify-content:space-between;gap:30px}.trust h2{font-size:clamp(2.7rem,5vw,5.2rem);letter-spacing:-.055em;margin:20px 0}.trust-points{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}.trust-points>div{padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}.trust-points span{color:var(--mint);font-size:.62rem}.trust-points strong{display:block;margin:13px 0 8px}.trust-points p{color:#7e8b85;font-size:.82rem}
+.closing{position:relative;padding:150px 0;overflow:hidden;background:#070b0f}.closing-orb{position:absolute;width:800px;height:800px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(168,255,207,.12),transparent 66%)}.closing-inner{position:relative;text-align:center}.closing-inner h2{font-size:clamp(3.3rem,7vw,7rem);line-height:.95;letter-spacing:-.065em;max-width:1000px;margin:35px auto 20px}.closing-inner p{color:#77847e}.closing-inner .primary-action{margin-top:28px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:28px 30px;background:#030507;border-top:1px solid rgba(255,255,255,.07);color:#64716b;font-size:.7rem}.footer-brand{display:flex;align-items:center;gap:10px}.footer-brand strong,.footer-brand small{display:block}.footer-brand small{font-size:.5rem;text-transform:uppercase;letter-spacing:.14em}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+body[dir=rtl] .experience-nav{border-right:0;border-left:1px solid rgba(255,255,255,.07)}body[dir=rtl] .experience-tab{text-align:right}
+@media(max-width:1050px){.hero-grid{grid-template-columns:1fr}.hero-copy{text-align:center}.hero-copy>p{margin-inline:auto}.hero-actions,.hero-proof{justify-content:center}.hero-object{min-height:590px}.manifesto-grid,.story-intro,.experience-heading,.technology-head,.use-case-heading,.roadmap-grid{grid-template-columns:1fr;gap:28px}.story-cards{grid-template-columns:1fr}.capability-grid{grid-template-columns:repeat(2,1fr)}.architecture-flow{grid-template-columns:1fr}.architecture-flow>i{transform:rotate(90deg);text-align:center}.use-case{grid-template-columns:60px 1fr}.use-case-art{grid-column:2}.roadmap-grid{gap:45px}}
+@media(max-width:800px){.desktop-nav,.header-cta{display:none}.menu-toggle{display:block}.site-header{top:10px}.hero{padding-top:125px}.hero h1{font-size:clamp(3.4rem,15vw,5.8rem)}.device-shell{transform:scale(.86) rotateY(-10deg) rotateX(5deg) rotateZ(-4deg)}.float-chip{min-width:170px}.chip-a{left:-25px}.chip-b{right:-30px}.experience-shell{grid-template-columns:1fr}.experience-nav{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}.experience-logo{margin:0 5px 0 0;flex:0 0 auto}.experience-tab{flex:0 0 auto}.metric-row{grid-template-columns:1fr}.dashboard-grid{grid-template-columns:1fr}.capability-grid{grid-template-columns:1fr}.trust-points{grid-template-columns:1fr}.use-case{grid-template-columns:1fr}.use-case-art{grid-column:auto}.timeline-item{grid-template-columns:1fr}.trust-inner{padding:32px 24px}.footer-brand{display:none}footer{flex-direction:column;text-align:center}}
+@media(max-width:540px){.container,.hero-grid{width:min(100% - 26px,1220px)}.hero-object{transform:scale(.76);margin:-70px 0}.hero-actions .primary-action,.hero-actions .secondary-action{width:100%}.hero-proof{gap:20px}.manifesto,.story-section,.experience,.technology,.use-cases,.roadmap,.trust{padding:90px 0}.experience-main{padding:16px}.trend-chart{height:235px}.use-case-copy h3{font-size:1.55rem}.closing{padding:110px 0}.closing-inner h2{font-size:3.5rem}}
+
+
+/* ============================================================
+   Interactive NeuroFusion Watch Lab — V3
+   ============================================================ */
+.practical-lab{padding-bottom:120px}
+.simulator-shell{position:relative;margin-top:58px;border:1px solid rgba(255,255,255,.1);border-radius:30px;overflow:hidden;background:rgba(7,11,15,.92);box-shadow:0 55px 150px rgba(0,0,0,.5)}
+.simulator-toolbar{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.075);background:rgba(11,17,23,.92)}
+.stream-status,.demo-person{display:flex;align-items:center;gap:12px}.stream-status small,.demo-person small{display:block;color:#65736d;font-size:.56rem;letter-spacing:.15em}.stream-status strong,.demo-person strong{display:block;font-size:.76rem;margin-top:3px}
+.stream-pulse{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 7px rgba(168,255,207,.08),0 0 18px rgba(168,255,207,.45);animation:live 1.7s infinite}
+.stream-status.paused .stream-pulse{background:#8b9792;box-shadow:none;animation:none}
+.demo-avatar{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:rgba(168,255,207,.07);border:1px solid rgba(168,255,207,.14);color:var(--mint);font-size:.68rem;font-weight:900}
+.toolbar-actions{display:flex;align-items:center;gap:8px}.sim-tool{min-height:39px;display:inline-flex;align-items:center;gap:8px;padding:0 13px;border:1px solid rgba(168,255,207,.2);border-radius:11px;background:var(--mint);color:#06110b;font-size:.68rem;font-weight:800;cursor:pointer;transition:.2s}.sim-tool:hover{transform:translateY(-1px)}.sim-tool.secondary{background:rgba(255,255,255,.025);color:#aab6b0;border-color:rgba(255,255,255,.08)}.tool-icon{font-size:.75rem}
+.simulator-grid{display:grid;grid-template-columns:230px 390px minmax(0,1fr);min-height:830px}
+.scenario-console{padding:22px 16px;border-right:1px solid rgba(255,255,255,.07);background:#0a1016}.console-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.console-heading small{color:#6d7a74;font-size:.56rem;letter-spacing:.15em}.viz-badge{padding:5px 8px;border-radius:999px;background:rgba(168,255,207,.08);color:var(--mint);font-size:.57rem}.scenario-console>p{color:#6f7c76;font-size:.72rem;line-height:1.6;margin:15px 0 18px}
+.scenario-list{display:grid;gap:8px}.scenario-btn{width:100%;display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:13px 10px;border:1px solid rgba(255,255,255,.065);border-radius:13px;background:rgba(255,255,255,.012);color:#94a19b;text-align:left;cursor:pointer;transition:.2s}.scenario-btn:hover,.scenario-btn.active{border-color:rgba(168,255,207,.25);background:rgba(168,255,207,.065);color:white}.scenario-btn.danger:hover,.scenario-btn.danger.active{border-color:rgba(255,111,145,.28);background:rgba(255,111,145,.06)}.scenario-symbol{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(168,255,207,.07);color:var(--mint);font-size:.72rem}.scenario-btn.danger .scenario-symbol{color:#ff8ca7;background:rgba(255,111,145,.08)}.scenario-btn strong,.scenario-btn small{display:block}.scenario-btn strong{font-size:.7rem}.scenario-btn small{color:#68756f;font-size:.56rem;margin-top:3px}.scenario-btn>i{font-style:normal;color:#46534d;font-size:.55rem}
+.scenario-explainer{margin-top:17px;padding:14px;border:1px solid rgba(255,255,255,.065);border-radius:14px;background:rgba(255,255,255,.012)}.explainer-top{display:flex;gap:9px;align-items:center}.explainer-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:rgba(168,255,207,.07);color:var(--mint);font-size:.62rem;font-weight:900}.explainer-top small,.explainer-top strong{display:block}.explainer-top small{font-size:.49rem;color:#65726c;letter-spacing:.13em}.explainer-top strong{font-size:.66rem;margin-top:2px}.scenario-explainer ul{list-style:none;padding:0;margin:13px 0 0;display:grid;gap:9px}.scenario-explainer li{display:flex;align-items:flex-start;gap:7px;color:#75827c;font-size:.6rem;line-height:1.45}.scenario-explainer li>span{flex:0 0 auto;width:5px;height:5px;border-radius:50%;margin-top:4px;background:var(--mint)}
+.watch-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px 24px;border-right:1px solid rgba(255,255,255,.07);background:radial-gradient(circle at 50% 42%,rgba(168,255,207,.09),transparent 38%),#080d12;overflow:hidden}.watch-aura{position:absolute;width:450px;height:450px;border-radius:50%;border:1px solid rgba(168,255,207,.12);box-shadow:0 0 90px rgba(168,255,207,.08),inset 0 0 90px rgba(168,255,207,.025)}.watch-aura:before,.watch-aura:after{content:"";position:absolute;inset:38px;border:1px solid rgba(168,255,207,.08);border-radius:50%}.watch-aura:after{inset:84px}
+.watch-strap{position:relative;z-index:1;width:132px;height:118px;background:linear-gradient(90deg,#12191d,#303c39 48%,#101518);border-inline:1px solid rgba(255,255,255,.08);box-shadow:inset 0 0 25px rgba(0,0,0,.65)}.strap-upper{border-radius:28px 28px 10px 10px;margin-bottom:-13px}.strap-lower{border-radius:10px 10px 28px 28px;margin-top:-13px}.watch-strap span{position:absolute;inset:18px 25px;border:1px dashed rgba(255,255,255,.08);border-radius:15px}
+.sim-watch{position:relative;z-index:3;width:320px;height:430px;padding:12px;border-radius:62px;background:linear-gradient(145deg,#39433f,#06080a 44%,#29322f);box-shadow:0 55px 105px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,255,255,.13);transition:box-shadow .35s,transform .35s}.sim-watch.alerting{box-shadow:0 45px 110px rgba(255,111,145,.14),0 0 45px rgba(255,111,145,.16),inset 0 0 0 1px rgba(255,140,167,.26)}.watch-crown{position:absolute;right:-12px;top:102px;width:13px;height:55px;border-radius:8px;background:linear-gradient(#4c5b56,#202825);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.watch-screen{position:relative;height:100%;overflow:hidden;border:1px solid rgba(168,255,207,.12);border-radius:50px;background:radial-gradient(circle at 50% -5%,rgba(168,255,207,.14),transparent 31%),#050d0a;padding:17px 16px 57px}.watch-system-bar{display:flex;justify-content:space-between;align-items:center;color:#66756e;font-size:.52rem}.watch-connection{display:flex;align-items:center;gap:4px;color:#81918a}.watch-connection i{width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.watch-alert{position:absolute;z-index:8;top:35px;left:14px;right:14px;display:flex;align-items:center;gap:9px;padding:9px;border:1px solid rgba(255,111,145,.26);border-radius:12px;background:rgba(40,9,18,.94);transform:translateY(0);opacity:1;transition:.25s}.watch-alert.hidden{transform:translateY(-18px);opacity:0;pointer-events:none}.watch-alert>span{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:rgba(255,111,145,.13);color:#ff8ca7;font-weight:900}.watch-alert small,.watch-alert strong{display:block}.watch-alert small{color:#b07886;font-size:.45rem;letter-spacing:.13em}.watch-alert strong{font-size:.58rem;margin-top:2px}
+.watch-page{display:none;height:100%;padding-top:17px}.watch-page.active{display:block;animation:pageIn .28s ease}@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.watch-live-label{display:flex;align-items:center;justify-content:center;gap:7px;margin:8px 0 13px;color:var(--mint);font-size:.47rem;letter-spacing:.15em}.watch-live-label i{width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 7px var(--mint)}
+.watch-score-ring{width:146px;height:146px;margin:0 auto;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--mint) 0 92%,rgba(168,255,207,.07) 92%);position:relative;transition:.4s}.watch-score-ring:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#06100c;border:1px solid rgba(168,255,207,.08)}.watch-score-ring>div{position:relative;z-index:1;text-align:center}.watch-score-ring small,.watch-score-ring strong,.watch-score-ring span{display:block}.watch-score-ring small{font-size:.52rem;color:#64726c}.watch-score-ring strong{font-size:3.25rem;line-height:1;letter-spacing:-.06em}.watch-score-ring span{font-size:.5rem;color:#68766f}
+.watch-vitals{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}.watch-vitals>div{padding:10px 6px;border:1px solid rgba(255,255,255,.06);border-radius:12px;background:rgba(255,255,255,.014);text-align:center}.watch-vitals span,.watch-vitals strong,.watch-vitals small{display:inline-block}.watch-vitals span{color:var(--mint);font-size:.58rem}.watch-vitals .heart-glyph{color:#ff7898}.watch-vitals strong{font-size:1.05rem;margin:0 3px}.watch-vitals small{font-size:.42rem;color:#64716b}
+.watch-insight{display:flex;align-items:flex-start;gap:8px;margin-top:9px;padding:9px;border-radius:11px;background:rgba(168,255,207,.045);border:1px solid rgba(168,255,207,.08)}.watch-insight>span{width:25px;height:25px;display:grid;place-items:center;flex:0 0 auto;border-radius:7px;background:rgba(168,255,207,.08);color:var(--mint);font-size:.5rem;font-weight:900}.watch-insight p{margin:1px 0 0;color:#8a9891;font-size:.52rem;line-height:1.45}
+.watch-page-title{margin:8px 0 16px}.watch-page-title.center{text-align:center}.watch-page-title small,.watch-page-title strong{display:block}.watch-page-title small{color:var(--mint);font-size:.48rem;letter-spacing:.15em}.watch-page-title strong{font-size:.83rem;margin-top:4px}.neural-score{display:flex;align-items:end;justify-content:space-between;padding:13px;border:1px solid rgba(168,255,207,.1);border-radius:13px;background:rgba(168,255,207,.035)}.neural-score span{color:#75837c;font-size:.55rem}.neural-score strong{font-size:2.2rem;line-height:1}
+.watch-progress-list{display:grid;gap:11px;margin-top:15px}.watch-progress-list>div{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center}.watch-progress-list span,.watch-progress-list b{font-size:.53rem}.watch-progress-list span{color:#78867f}.watch-progress-list b{color:#c9d2ce}.watch-progress-list i{grid-column:1/-1;height:5px;border-radius:8px;background:rgba(255,255,255,.06);overflow:hidden}.watch-progress-list em{display:block;height:100%;width:20%;border-radius:8px;background:var(--mint);transition:.45s}
+.watch-primary-btn,.watch-sos-btn{width:100%;min-height:35px;margin-top:17px;border:0;border-radius:10px;background:var(--mint);color:#06110b;font-size:.58rem;font-weight:900;cursor:pointer}.risk-orbit{width:154px;height:154px;margin:0 auto;display:grid;place-items:center;border-radius:50%;position:relative;background:conic-gradient(var(--mint) 0 8%,rgba(168,255,207,.07) 8%);transition:.45s}.risk-orbit:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#06100c}.risk-orbit>div{position:relative;z-index:1;text-align:center}.risk-orbit small,.risk-orbit strong,.risk-orbit span{display:block}.risk-orbit small{font-size:.5rem;color:#68756f}.risk-orbit strong{font-size:1.45rem;margin:3px 0}.risk-orbit span{font-size:.6rem;color:var(--mint)}.factor-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:15px}.factor-mini-grid>div{padding:8px 3px;text-align:center;border:1px solid rgba(255,255,255,.06);border-radius:9px}.factor-mini-grid small,.factor-mini-grid strong{display:block}.factor-mini-grid small{color:#64716b;font-size:.45rem}.factor-mini-grid strong{font-size:.55rem;margin-top:3px}
+.watch-ecg-canvas{display:block;width:100%;height:105px;margin:8px 0 11px;border-radius:11px;background:rgba(168,255,207,.025);border:1px solid rgba(168,255,207,.06)}.cardio-reading{display:grid;grid-template-columns:1fr 1fr;gap:7px}.cardio-reading>div{padding:10px;border-radius:10px;background:rgba(255,255,255,.014);border:1px solid rgba(255,255,255,.06)}.cardio-reading small,.cardio-reading strong{display:block}.cardio-reading small{color:#64716b;font-size:.47rem}.cardio-reading strong{font-size:.65rem;margin-top:3px}
+.sos-symbol{width:98px;height:98px;margin:9px auto 13px;display:grid;place-items:center;border-radius:50%;border:2px solid rgba(255,111,145,.5);color:#ff8ca7;font-size:1.3rem;font-weight:900;box-shadow:0 0 0 12px rgba(255,111,145,.035),0 0 35px rgba(255,111,145,.12)}.sos-symbol.active{animation:sosPulse 1s infinite}@keyframes sosPulse{50%{box-shadow:0 0 0 19px rgba(255,111,145,0),0 0 45px rgba(255,111,145,.23)}}.sos-progress{display:grid;gap:7px;margin-top:13px}.sos-progress>div{display:flex;align-items:center;gap:7px;color:#66736d;font-size:.5rem}.sos-progress i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}.sos-progress>div.complete{color:#c9d2ce}.sos-progress>div.complete i{border-color:var(--mint);background:var(--mint);box-shadow:inset 0 0 0 3px #07100b}.watch-sos-btn{background:#ff819e;color:#16050a}
+.watch-dock{position:absolute;left:14px;right:14px;bottom:12px;height:39px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;border:1px solid rgba(255,255,255,.065);border-radius:13px;background:rgba(8,15,12,.9);backdrop-filter:blur(12px)}.watch-tab{border:0;border-radius:9px;background:transparent;color:#5f6d66;cursor:pointer;font-size:.68rem}.watch-tab:hover,.watch-tab.active{background:rgba(168,255,207,.08);color:var(--mint)}.watch-tab.danger:hover,.watch-tab.danger.active{background:rgba(255,111,145,.08);color:#ff8ca7}
+.watch-caption{position:relative;z-index:2;margin-top:16px;text-align:center}.watch-caption>span{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.63rem}.watch-caption>span i{width:6px;height:6px;border-radius:50%;background:var(--mint)}.watch-caption small{display:block;color:#627069;font-size:.54rem;margin-top:4px}
+.clinical-console{min-width:0;padding:22px;background:#090f15}.clinical-header{display:flex;align-items:center;justify-content:space-between;gap:16px}.clinical-header small,.clinical-header strong{display:block}.clinical-header small{color:#66736d;font-size:.55rem;letter-spacing:.15em}.clinical-header strong{font-size:1rem;margin-top:4px}.patient-state{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:rgba(168,255,207,.07);color:var(--mint);font-size:.62rem}.patient-state i{width:6px;height:6px;border-radius:50%;background:currentColor}.patient-state.state-warning{color:#ffd27e;background:rgba(255,210,126,.07)}.patient-state.state-danger{color:#ff8ca7;background:rgba(255,111,145,.08)}
+.clinical-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:19px}.clinical-metrics article{padding:13px;border:1px solid rgba(255,255,255,.065);border-radius:13px;background:rgba(255,255,255,.012)}.clinical-metrics small,.clinical-metrics strong,.clinical-metrics span{display:block}.clinical-metrics small{color:#65726c;font-size:.53rem}.clinical-metrics strong{font-size:1.35rem;margin:5px 0}.clinical-metrics span{font-size:.53rem;color:#718079}
+.clinical-ecg,.ai-reasoning,.event-log{margin-top:10px;padding:15px;border:1px solid rgba(255,255,255,.065);border-radius:14px;background:rgba(255,255,255,.012)}.clinical-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.clinical-panel-head strong,.clinical-panel-head small{display:block}.clinical-panel-head strong{font-size:.7rem}.clinical-panel-head small{color:#66736d;font-size:.53rem;margin-top:3px}.clinical-panel-head>span{padding:5px 8px;border-radius:999px;background:rgba(168,255,207,.07);color:var(--mint);font-size:.52rem}.clinical-panel-head button{border:0;background:transparent;color:#68766f;font-size:.55rem;cursor:pointer}
+#clinicalEcgCanvas{display:block;width:100%;height:175px;margin-top:10px;border-radius:10px;background:linear-gradient(rgba(168,255,207,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(168,255,207,.035) 1px,transparent 1px);background-size:20px 20px}.ecg-axis{display:flex;justify-content:space-between;color:#48554f;font-size:.48rem;margin-top:5px}
+.clinical-lower-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:10px}.reason-bars{display:grid;gap:9px;margin-top:13px}.reason-bars>div{display:grid;grid-template-columns:96px 1fr 31px;align-items:center;gap:8px}.reason-bars span,.reason-bars b{font-size:.51rem;color:#718079}.reason-bars b{text-align:right;color:#aab5b0}.reason-bars i{height:6px;border-radius:8px;background:rgba(255,255,255,.06);overflow:hidden}.reason-bars em{display:block;height:100%;border-radius:8px;background:var(--mint);transition:.45s}.ai-reasoning>p{margin:13px 0 0;color:#7c8983;font-size:.61rem;line-height:1.55}
+.log-items{display:grid;gap:7px;max-height:155px;overflow:auto;margin-top:12px;padding-right:3px}.log-entry{display:grid;grid-template-columns:7px 1fr auto;align-items:start;gap:7px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.045)}.log-entry>i{width:6px;height:6px;margin-top:4px;border-radius:50%;background:var(--mint)}.log-entry.warning>i{background:#ffd27e}.log-entry.danger>i{background:#ff8ca7}.log-entry strong,.log-entry small{display:block}.log-entry strong{font-size:.55rem}.log-entry small{color:#65726c;font-size:.48rem;margin-top:2px}.log-entry>time{color:#46534d;font-size:.46rem}
+.simulator-footer{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(255,255,255,.07);background:#090f14}.demo-instruction{display:flex;align-items:center;gap:12px;padding:17px 20px;border-right:1px solid rgba(255,255,255,.07)}.demo-instruction:last-child{border-right:0}.demo-instruction>span{width:31px;height:31px;display:grid;place-items:center;flex:0 0 auto;border:1px solid rgba(168,255,207,.14);border-radius:9px;color:var(--mint);font-size:.55rem}.demo-instruction p{margin:0}.demo-instruction strong,.demo-instruction small{display:block}.demo-instruction strong{font-size:.63rem}.demo-instruction small{color:#66736d;font-size:.52rem;margin-top:3px}
+body[dir=rtl] .scenario-console{border-right:0;border-left:1px solid rgba(255,255,255,.07)}body[dir=rtl] .watch-stage{border-right:0;border-left:1px solid rgba(255,255,255,.07)}body[dir=rtl] .scenario-btn{text-align:right}body[dir=rtl] .reason-bars b{text-align:left}body[dir=rtl] .demo-instruction{border-right:0;border-left:1px solid rgba(255,255,255,.07)}body[dir=rtl] .demo-instruction:last-child{border-left:0}
+@media(max-width:1180px){.simulator-grid{grid-template-columns:220px 360px 1fr}.clinical-metrics{grid-template-columns:repeat(2,1fr)}.clinical-lower-grid{grid-template-columns:1fr}.sim-watch{transform:scale(.93)}}
+@media(max-width:980px){.simulator-toolbar{flex-wrap:wrap}.simulator-grid{grid-template-columns:230px 1fr}.scenario-console{grid-row:1/3}.watch-stage{border-right:0;border-bottom:1px solid rgba(255,255,255,.07);min-height:720px}.clinical-console{grid-column:2}.simulator-footer{grid-template-columns:1fr}.demo-instruction{border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}}
+@media(max-width:760px){.simulator-toolbar{align-items:flex-start}.demo-person{display:none}.toolbar-actions{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.sim-tool{justify-content:center}.simulator-grid{grid-template-columns:1fr}.scenario-console{grid-row:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}.scenario-list{grid-template-columns:repeat(2,1fr)}.scenario-btn{min-width:0}.watch-stage{min-height:690px}.clinical-console{grid-column:auto}.clinical-metrics{grid-template-columns:repeat(2,1fr)}.clinical-lower-grid{grid-template-columns:1fr}.simulator-footer{grid-template-columns:1fr}}
+@media(max-width:500px){.simulator-shell{border-radius:22px}.simulator-toolbar{padding:14px}.toolbar-actions{grid-template-columns:1fr}.scenario-list{grid-template-columns:1fr}.watch-stage{padding:22px 8px;min-height:650px}.watch-aura{width:360px;height:360px}.sim-watch{transform:scale(.83);margin:-28px 0}.clinical-console{padding:14px}.clinical-metrics{grid-template-columns:1fr 1fr}.reason-bars>div{grid-template-columns:80px 1fr 28px}.simulator-footer{display:none}}
+
+</style>
+</head>
+<body>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="NeuroFusion home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M13 33h10l4-10 7 22 6-15h11"/>
+          <path d="M22 15c-7 1-12 6-12 13 0 5 2 9 7 11-2 7 3 13 10 14 2 4 6 6 10 4V8c-7-2-13 1-15 7Z"/>
+          <path d="M42 15c7 1 12 6 12 13 0 5-2 9-7 11 2 7-3 13-10 14-2 4-6 6-10 4V8c7-2 13 1 15 7Z"/>
+        </svg>
+      </span>
+      <span class="brand-type">
+        <strong>NeuroFusion</strong>
+        <small>Preventive Intelligence</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="#vision" data-i18n="navVision">Vision</a>
+      <a href="#experience" data-i18n="navExperience">Experience</a>
+      <a href="#technology" data-i18n="navTechnology">Technology</a>
+      <a href="#roadmap" data-i18n="navRoadmap">Roadmap</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-toggle" id="langToggle">العربية</button>
+      <a class="header-cta" href="#experience" data-i18n="viewDemo">Launch Simulator</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <aside class="mobile-panel" id="mobilePanel">
+    <a href="#vision" data-i18n="navVision">Vision</a>
+    <a href="#experience" data-i18n="navExperience">Experience</a>
+    <a href="#technology" data-i18n="navTechnology">Technology</a>
+    <a href="#roadmap" data-i18n="navRoadmap">Roadmap</a>
+  </aside>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-radial"></div>
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="live-dot"></span>
+            <span data-i18n="eyebrow">AI EXPO Jordan 2026 · Working Concept</span>
+          </div>
+
+          <h1>
+            <span data-i18n="hero1">Health data</span>
+            <span class="hero-accent" data-i18n="hero2">should warn us earlier.</span>
+          </h1>
+
+          <p data-i18n="heroText">
+            NeuroFusion explores a new preventive intelligence layer that connects wearable signals,
+            personal baselines, and explainable AI for neurological and cardiovascular awareness.
+          </p>
+
+          <div class="hero-actions">
+            <a class="primary-action" href="#experience">
+              <span data-i18n="enterExperience">Enter the experience</span>
+              <i>↘</i>
+            </a>
+            <a class="secondary-action" href="#vision" data-i18n="discoverVision">Discover the vision</a>
+          </div>
+
+          <div class="hero-proof">
+            <div><strong>24/7</strong><span data-i18n="proof1">Continuous concept monitoring</span></div>
+            <div><strong>01</strong><span data-i18n="proof2">Personal intelligence layer</span></div>
+            <div><strong>PoC</strong><span data-i18n="proof3">Current development stage</span></div>
+          </div>
+        </div>
+
+        <div class="hero-object reveal">
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
+          <div class="orbit orbit-3"></div>
+
+          <div class="device-shell" id="deviceShell">
+            <div class="device-glass">
+              <div class="device-topbar">
+                <span class="nf-mini">NF</span>
+                <span>09:41</span>
+              </div>
+              <div class="device-label" data-i18n="liveIntelligence">LIVE INTELLIGENCE</div>
+              <div class="device-score">
+                <small data-i18n="stability">Stability</small>
+                <strong>86</strong>
+                <span>%</span>
+              </div>
+              <svg class="signal-wave" viewBox="0 0 360 90" preserveAspectRatio="none">
+                <polyline points="0,49 42,49 57,45 72,49 91,16 109,74 126,39 143,49 200,49 216,45 231,49 249,17 268,73 286,40 303,49 360,49"></polyline>
+              </svg>
+              <div class="device-metrics">
+                <div><small>HR</small><strong>72</strong><span>BPM</span></div>
+                <div><small>SpO₂</small><strong>98</strong><span>%</span></div>
+                <div><small>Risk</small><strong>Low</strong><span data-i18n="today">Today</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-chip chip-a"><span>NeuralSense</span><b data-i18n="stable">Stable</b></div>
+          <div class="float-chip chip-b"><span>NeuroTwin</span><b data-i18n="personalized">Personalized</b></div>
+          <div class="float-chip chip-c"><span>Explainable AI</span><b data-i18n="highConfidence">High confidence</b></div>
+        </div>
+      </div>
+
+      <div class="scroll-cue"><span data-i18n="scroll">Scroll to explore</span><i></i></div>
+    </section>
+
+    <section class="manifesto" id="vision">
+      <div class="manifesto-line"></div>
+      <div class="container manifesto-grid">
+        <div class="section-index reveal">01 — <span data-i18n="vision">Vision</span></div>
+        <div class="manifesto-copy reveal">
+          <p class="manifesto-lead" data-i18n="manifestoLead">
+            Most wearables show numbers. NeuroFusion is designed to reveal meaning.
+          </p>
+          <p class="manifesto-sub" data-i18n="manifestoSub">
+            By comparing multimodal signals with a person’s own baseline, the proposed platform aims to
+            surface subtle changes, explain the contributing factors, and support earlier health awareness.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section">
+      <div class="container">
+        <div class="story-intro reveal">
+          <span class="section-index">02 — <span data-i18n="why">Why</span></span>
+          <h2 data-i18n="whyTitle">The problem is not a lack of data. It is a lack of context.</h2>
+        </div>
+
+        <div class="story-cards">
+          <article class="story-card reveal">
+            <span>01</span>
+            <h3 data-i18n="fragmentedTitle">Fragmented signals</h3>
+            <p data-i18n="fragmentedText">Heart, motion, sleep, and neurological indicators are often viewed in isolation.</p>
+            <div class="story-visual visual-signal"><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="story-card reveal">
+            <span>02</span>
+            <h3 data-i18n="genericTitle">Generic thresholds</h3>
+            <p data-i18n="genericText">Population-wide limits may not represent what is normal for one individual.</p>
+            <div class="story-visual visual-baseline"><i></i><b></b></div>
+          </article>
+          <article class="story-card reveal">
+            <span>03</span>
+            <h3 data-i18n="lateTitle">Late awareness</h3>
+            <p data-i18n="lateText">Subtle changes can be missed before symptoms become noticeable.</p>
+            <div class="story-visual visual-clock"><i></i></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="experience practical-lab" id="experience">
+      <div class="experience-bg"></div>
+      <div class="container">
+        <div class="experience-heading reveal">
+          <span class="section-index">03 — <span data-i18n="experience">Interactive simulator</span></span>
+          <div>
+            <h2 data-i18n="experienceTitle">Wear the watch. Trigger a scenario. Watch the intelligence respond.</h2>
+            <p data-i18n="experienceText">A hands-on prototype that simulates the NeuroFusion watch, mobile application, AI analysis, and emergency workflow.</p>
+          </div>
+        </div>
+
+        <div class="simulator-shell reveal" id="simulator">
+          <div class="simulator-toolbar">
+            <div class="stream-status">
+              <span class="stream-pulse"></span>
+              <div>
+                <small data-i18n="liveStream">LIVE SENSOR STREAM</small>
+                <strong id="connectionStatus" data-i18n="connected">Watch connected</strong>
+              </div>
+            </div>
+
+            <div class="demo-person">
+              <span class="demo-avatar">DU</span>
+              <div>
+                <small data-i18n="demoProfile">DEMO PROFILE</small>
+                <strong data-i18n="demoUser">Demo User · Age 34</strong>
+              </div>
+            </div>
+
+            <div class="toolbar-actions">
+              <button class="sim-tool secondary" id="pauseStream" type="button">
+                <span class="tool-icon">Ⅱ</span><span data-i18n="pause">Pause</span>
+              </button>
+              <button class="sim-tool" id="guidedDemo" type="button">
+                <span class="tool-icon">▶</span><span data-i18n="guidedDemo">Guided demo</span>
+              </button>
+              <button class="sim-tool secondary" id="resetDemo" type="button">
+                <span class="tool-icon">↺</span><span data-i18n="reset">Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="simulator-grid">
+            <aside class="scenario-console">
+              <div class="console-heading">
+                <small data-i18n="scenarioControls">SCENARIO CONTROLS</small>
+                <span class="viz-badge" id="scenarioBadge" data-i18n="baseline">Baseline</span>
+              </div>
+              <p data-i18n="scenarioHelp">Choose a simulated pattern. The watch, AI insight, ECG, risk scores, and event log will respond together.</p>
+
+              <div class="scenario-list" role="group" aria-label="Simulation scenarios">
+                <button class="scenario-btn active" data-scenario="normal" type="button">
+                  <span class="scenario-symbol">●</span>
+                  <span><strong data-i18n="normalMonitoring">Normal monitoring</strong><small data-i18n="normalMonitoringSub">Personal baseline</small></span>
+                  <i>01</i>
+                </button>
+                <button class="scenario-btn" data-scenario="parkinson" type="button">
+                  <span class="scenario-symbol">✦</span>
+                  <span><strong data-i18n="parkinsonPattern">Movement change</strong><small data-i18n="parkinsonPatternSub">NeuralSense simulation</small></span>
+                  <i>02</i>
+                </button>
+                <button class="scenario-btn" data-scenario="seizure" type="button">
+                  <span class="scenario-symbol">⌁</span>
+                  <span><strong data-i18n="seizurePattern">Pre-seizure pattern</strong><small data-i18n="seizurePatternSub">AuraSense simulation</small></span>
+                  <i>03</i>
+                </button>
+                <button class="scenario-btn" data-scenario="cardiac" type="button">
+                  <span class="scenario-symbol">♥</span>
+                  <span><strong data-i18n="cardiacPattern">Irregular rhythm</strong><small data-i18n="cardiacPatternSub">Cardio AI simulation</small></span>
+                  <i>04</i>
+                </button>
+                <button class="scenario-btn danger" data-scenario="emergency" type="button">
+                  <span class="scenario-symbol">!</span>
+                  <span><strong data-i18n="emergencyFlow">Emergency workflow</strong><small data-i18n="emergencyFlowSub">Caregiver response demo</small></span>
+                  <i>05</i>
+                </button>
+              </div>
+
+              <div class="scenario-explainer" id="scenarioExplainer">
+                <div class="explainer-top">
+                  <span class="explainer-icon">AI</span>
+                  <div><small data-i18n="whyThisChanged">WHY THIS CHANGED</small><strong id="explainTitle">Personal baseline stable</strong></div>
+                </div>
+                <ul id="factorList">
+                  <li><span></span>Movement features within baseline</li>
+                  <li><span></span>Heart rhythm remains regular</li>
+                  <li><span></span>Signal quality is high</li>
+                </ul>
+              </div>
+            </aside>
+
+            <div class="watch-stage">
+              <div class="watch-aura"></div>
+              <div class="watch-strap strap-upper"><span></span></div>
+
+              <div class="sim-watch" id="simWatch">
+                <div class="watch-crown"></div>
+                <div class="watch-screen">
+                  <div class="watch-system-bar">
+                    <span id="watchTime">09:41</span>
+                    <span class="watch-connection"><i></i> NF</span>
+                    <span id="batteryText">86%</span>
+                  </div>
+
+                  <div class="watch-alert hidden" id="watchAlert">
+                    <span id="watchAlertIcon">!</span>
+                    <div><small id="watchAlertLabel">AI ALERT</small><strong id="watchAlertText">Pattern detected</strong></div>
+                  </div>
+
+                  <div class="watch-page active" data-watch-page="home">
+                    <div class="watch-live-label"><i></i><span data-i18n="monitoringActive">MONITORING ACTIVE</span></div>
+                    <div class="watch-score-ring" id="watchScoreRing">
+                      <div><small data-i18n="healthScore">Health score</small><strong id="watchHealthScore">92</strong><span>/100</span></div>
+                    </div>
+                    <div class="watch-vitals">
+                      <div><span class="heart-glyph">♥</span><strong id="watchHeartRate">72</strong><small>BPM</small></div>
+                      <div><span>O₂</span><strong id="watchSpo2">98</strong><small>%</small></div>
+                    </div>
+                    <div class="watch-insight" id="watchInsight">
+                      <span>AI</span>
+                      <p id="watchInsightText">Signals match your personal baseline.</p>
+                    </div>
+                  </div>
+
+                  <div class="watch-page" data-watch-page="neural">
+                    <div class="watch-page-title"><small>NEURALSENSE™</small><strong data-i18n="neuralMonitoring">Neural monitoring</strong></div>
+                    <div class="neural-score"><span data-i18n="stabilityScore">Stability score</span><strong id="watchNeuralScore">92</strong></div>
+                    <div class="watch-progress-list">
+                      <div><span data-i18n="tremor">Tremor</span><b id="tremorLabel">Low</b><i><em id="tremorBar"></em></i></div>
+                      <div><span data-i18n="gait">Gait stability</span><b id="gaitLabel">94%</b><i><em id="gaitBar"></em></i></div>
+                      <div><span data-i18n="balance">Balance</span><b id="balanceLabel">Stable</b><i><em id="balanceBar"></em></i></div>
+                    </div>
+                    <button class="watch-primary-btn" data-trigger="parkinson" type="button" data-i18n="simulateChange">Simulate change</button>
+                  </div>
+
+                  <div class="watch-page" data-watch-page="aura">
+                    <div class="watch-page-title"><small>AURASENSE™</small><strong data-i18n="seizureAwareness">Seizure awareness</strong></div>
+                    <div class="risk-orbit" id="riskOrbit">
+                      <div><small data-i18n="riskLevel">Risk level</small><strong id="watchSeizureRisk">LOW</strong><span id="watchSeizurePercent">8%</span></div>
+                    </div>
+                    <div class="factor-mini-grid">
+                      <div><small>HRV</small><strong id="auraHrv">58 ms</strong></div>
+                      <div><small data-i18n="motion">Motion</small><strong id="auraMotion">Normal</strong></div>
+                      <div><small data-i18n="stress">Stress</small><strong id="auraStress">Low</strong></div>
+                    </div>
+                    <button class="watch-primary-btn" data-trigger="seizure" type="button" data-i18n="simulatePattern">Simulate pattern</button>
+                  </div>
+
+                  <div class="watch-page" data-watch-page="cardio">
+                    <div class="watch-page-title"><small>CARDIO AI</small><strong data-i18n="rhythmAnalysis">Rhythm analysis</strong></div>
+                    <canvas class="watch-ecg-canvas" id="watchEcgCanvas" width="260" height="95" aria-label="Animated ECG simulation"></canvas>
+                    <div class="cardio-reading">
+                      <div><small data-i18n="rhythm">Rhythm</small><strong id="watchRhythm">Normal</strong></div>
+                      <div><small>HRV</small><strong id="watchHrv">58 ms</strong></div>
+                    </div>
+                    <button class="watch-primary-btn" data-trigger="cardiac" type="button" data-i18n="simulateAlert">Simulate alert</button>
+                  </div>
+
+                  <div class="watch-page" data-watch-page="sos">
+                    <div class="sos-symbol" id="sosSymbol">SOS</div>
+                    <div class="watch-page-title center"><small data-i18n="smartEmergency">SMART EMERGENCY</small><strong id="sosTitle" data-i18n="emergencyReady">Emergency mode ready</strong></div>
+                    <div class="sos-progress" id="sosProgress">
+                      <div data-step="1"><i></i><span data-i18n="detectingRisk">Detecting risk</span></div>
+                      <div data-step="2"><i></i><span data-i18n="sharingLocation">Sharing location</span></div>
+                      <div data-step="3"><i></i><span data-i18n="notifyingCaregiver">Notifying caregiver</span></div>
+                      <div data-step="4"><i></i><span data-i18n="preparingReport">Preparing report</span></div>
+                    </div>
+                    <button class="watch-sos-btn" id="activateSos" type="button" data-i18n="activateEmergency">Activate simulation</button>
+                  </div>
+
+                  <nav class="watch-dock" aria-label="Watch applications">
+                    <button class="watch-tab active" data-watch-target="home" type="button" title="Home">⌂</button>
+                    <button class="watch-tab" data-watch-target="neural" type="button" title="NeuralSense">✦</button>
+                    <button class="watch-tab" data-watch-target="aura" type="button" title="AuraSense">⌁</button>
+                    <button class="watch-tab" data-watch-target="cardio" type="button" title="Cardio AI">♥</button>
+                    <button class="watch-tab danger" data-watch-target="sos" type="button" title="Emergency">!</button>
+                  </nav>
+                </div>
+              </div>
+
+              <div class="watch-strap strap-lower"><span></span></div>
+              <div class="watch-caption">
+                <span><i></i><span data-i18n="interactiveWatch">Interactive watch prototype</span></span>
+                <small data-i18n="tapApps">Tap the watch apps or choose a scenario</small>
+              </div>
+            </div>
+
+            <section class="clinical-console">
+              <div class="clinical-header">
+                <div>
+                  <small data-i18n="clinicianDashboard">CLINICIAN DASHBOARD</small>
+                  <strong data-i18n="patientOverview">Patient overview</strong>
+                </div>
+                <div class="patient-state state-normal" id="patientState"><i></i><span>Stable</span></div>
+              </div>
+
+              <div class="clinical-metrics">
+                <article>
+                  <small data-i18n="neuralScore">Neural</small>
+                  <strong id="clinicalNeural">92</strong>
+                  <span id="clinicalNeuralTrend">Within baseline</span>
+                </article>
+                <article>
+                  <small data-i18n="cardiacRisk">Cardiac risk</small>
+                  <strong id="clinicalCardiac">6%</strong>
+                  <span id="clinicalCardiacTrend">Low</span>
+                </article>
+                <article>
+                  <small data-i18n="seizureRisk">Seizure risk</small>
+                  <strong id="clinicalSeizure">8%</strong>
+                  <span id="clinicalSeizureTrend">Low</span>
+                </article>
+                <article>
+                  <small data-i18n="signalQuality">Signal quality</small>
+                  <strong id="clinicalQuality">96%</strong>
+                  <span data-i18n="fiveSensors">5 sensors active</span>
+                </article>
+              </div>
+
+              <div class="clinical-ecg">
+                <div class="clinical-panel-head">
+                  <div><strong data-i18n="liveEcg">Live ECG simulation</strong><small id="ecgStatus">Sinus rhythm · 72 BPM</small></div>
+                  <span id="ecgBadge">LIVE</span>
+                </div>
+                <canvas id="clinicalEcgCanvas" width="760" height="175" aria-label="Live simulated ECG graph"></canvas>
+                <div class="ecg-axis"><span>-6s</span><span>-4s</span><span>-2s</span><span data-i18n="now">Now</span></div>
+              </div>
+
+              <div class="clinical-lower-grid">
+                <div class="ai-reasoning">
+                  <div class="clinical-panel-head">
+                    <div><strong data-i18n="aiReasoning">Explainable AI</strong><small data-i18n="contributingFactors">Contributing factors</small></div>
+                    <span id="confidenceBadge">94% confidence</span>
+                  </div>
+                  <div class="reason-bars" id="reasonBars">
+                    <div><span data-i18n="movementSignal">Movement signal</span><i><em style="width:18%"></em></i><b>18%</b></div>
+                    <div><span data-i18n="cardiacSignal">Cardiac signal</span><i><em style="width:12%"></em></i><b>12%</b></div>
+                    <div><span data-i18n="stressSignal">Stress signal</span><i><em style="width:9%"></em></i><b>9%</b></div>
+                  </div>
+                  <p id="clinicalInsight">No meaningful deviation from the simulated NeuroTwin personal baseline.</p>
+                </div>
+
+                <div class="event-log">
+                  <div class="clinical-panel-head">
+                    <div><strong data-i18n="eventLog">Simulation event log</strong><small data-i18n="latestFirst">Latest first</small></div>
+                    <button id="clearLog" type="button" data-i18n="clear">Clear</button>
+                  </div>
+                  <div class="log-items" id="eventLog" aria-live="polite"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="simulator-footer">
+            <div class="demo-instruction">
+              <span>01</span><p><strong data-i18n="chooseScenario">Choose a scenario</strong><small data-i18n="chooseScenarioSub">Normal, neurological, seizure, cardiac, or emergency</small></p>
+            </div>
+            <div class="demo-instruction">
+              <span>02</span><p><strong data-i18n="watchResponse">Watch the response</strong><small data-i18n="watchResponseSub">Vitals, risk, ECG, and AI reasoning update together</small></p>
+            </div>
+            <div class="demo-instruction">
+              <span>03</span><p><strong data-i18n="exploreApps">Explore the watch apps</strong><small data-i18n="exploreAppsSub">Open NeuralSense, AuraSense, Cardio AI, and SOS</small></p>
+            </div>
+          </div>
+        </div>
+
+        <p class="medical-note reveal" data-i18n="medicalNote">
+          All readings and alerts are simulated for demonstration. NeuroFusion is not a medical device and does not provide diagnosis or emergency services.
+        </p>
+      </div>
+    </section>
+
+    <section class="technology" id="technology">
+      <div class="container">
+        <div class="technology-head reveal">
+          <span class="section-index">04 — <span data-i18n="technology">Technology</span></span>
+          <h2 data-i18n="technologyTitle">One intelligence layer. Four connected capabilities.</h2>
+        </div>
+
+        <div class="capability-grid">
+          <article class="capability reveal">
+            <div class="capability-icon">NS</div>
+            <span>01</span>
+            <h3>NeuralSense™</h3>
+            <p data-i18n="neuralSenseText">A proposed layer for tremor, gait, balance, movement, and longitudinal neurological patterns.</p>
+            <ul><li>Tremor</li><li>Gait</li><li>Movement</li></ul>
+          </article>
+
+          <article class="capability reveal">
+            <div class="capability-icon">NT</div>
+            <span>02</span>
+            <h3>NeuroTwin AI™</h3>
+            <p data-i18n="neuroTwinText">A personal baseline model designed to learn what “normal” looks like for each user.</p>
+            <ul><li>Baseline</li><li>Adaptive</li><li>Personal</li></ul>
+          </article>
+
+          <article class="capability reveal">
+            <div class="capability-icon">XA</div>
+            <span>03</span>
+            <h3>Explainable AI™</h3>
+            <p data-i18n="explainableText">Insights designed to show contributing factors, confidence, and understandable reasoning.</p>
+            <ul><li>Factors</li><li>Confidence</li><li>Clarity</li></ul>
+          </article>
+
+          <article class="capability reveal">
+            <div class="capability-icon">EM</div>
+            <span>04</span>
+            <h3>Smart Emergency™</h3>
+            <p data-i18n="emergencyText">A future workflow connecting alerts, caregiver contact, location, and essential health context.</p>
+            <ul><li>Alerts</li><li>Caregiver</li><li>Location</li></ul>
+          </article>
+        </div>
+
+        <div class="architecture reveal">
+          <div class="architecture-title">
+            <small data-i18n="proposedArchitecture">PROPOSED ARCHITECTURE</small>
+            <strong data-i18n="architectureTitle">From wearable signals to explainable insights</strong>
+          </div>
+
+          <div class="architecture-flow">
+            <div class="arch-node">
+              <small data-i18n="signals">SIGNALS</small>
+              <strong>ECG · HRV · SpO₂ · Motion · Sleep</strong>
+            </div>
+            <i>→</i>
+            <div class="arch-node">
+              <small data-i18n="processing">PROCESSING</small>
+              <strong data-i18n="qualityFeatures">Quality · Features · Fusion</strong>
+            </div>
+            <i>→</i>
+            <div class="arch-node active">
+              <small>NEUROFUSION AI</small>
+              <strong>NeuralSense · NeuroTwin · XAI</strong>
+            </div>
+            <i>→</i>
+            <div class="arch-node">
+              <small data-i18n="outputs">OUTPUTS</small>
+              <strong data-i18n="outputsText">Trends · Awareness · Reports</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="use-cases">
+      <div class="container">
+        <div class="use-case-heading reveal">
+          <span class="section-index">05 — <span data-i18n="useCases">Use cases</span></span>
+          <h2 data-i18n="useCasesTitle">Built around meaningful healthcare challenges.</h2>
+        </div>
+
+        <div class="use-case-list">
+          <article class="use-case reveal">
+            <div class="use-case-number">01</div>
+            <div class="use-case-copy">
+              <small>NEUROLOGICAL HEALTH</small>
+              <h3 data-i18n="parkinsonTitle">Parkinson’s monitoring</h3>
+              <p data-i18n="parkinsonText">Future tracking of tremor, gait, movement patterns, medication response, and long-term change.</p>
+            </div>
+            <div class="use-case-art art-neural"><span></span><i></i><b></b></div>
+          </article>
+
+          <article class="use-case reveal">
+            <div class="use-case-number">02</div>
+            <div class="use-case-copy">
+              <small>SEIZURE SUPPORT</small>
+              <h3 data-i18n="epilepsyTitle">Epilepsy awareness</h3>
+              <p data-i18n="epilepsyText">A proposed multimodal approach for event context, caregiver alerts, and future risk-awareness research.</p>
+            </div>
+            <div class="use-case-art art-wave"><span></span><i></i></div>
+          </article>
+
+          <article class="use-case reveal">
+            <div class="use-case-number">03</div>
+            <div class="use-case-copy">
+              <small>CARDIOVASCULAR HEALTH</small>
+              <h3 data-i18n="cardioTitle">Cardiovascular intelligence</h3>
+              <p data-i18n="cardioText">Future analysis of ECG, rhythm, HRV, oxygen, activity, sleep, and contextual trends.</p>
+            </div>
+            <div class="use-case-art art-heart"><span>♥</span><i></i></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap" id="roadmap">
+      <div class="container roadmap-grid">
+        <div class="roadmap-copy reveal">
+          <span class="section-index">06 — <span data-i18n="roadmap">Roadmap</span></span>
+          <h2 data-i18n="roadmapTitle">From vision to validated health technology.</h2>
+          <p data-i18n="roadmapText">A staged development path focused on safety, evidence, and responsible innovation.</p>
+        </div>
+
+        <div class="roadmap-timeline">
+          <article class="timeline-item current reveal">
+            <span>01</span>
+            <div><small data-i18n="current">CURRENT</small><h3 data-i18n="workingDemo">Working concept</h3><p data-i18n="workingDemoText">Interactive website, product story, and simulated user experience.</p></div>
+            <b data-i18n="complete">Complete</b>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span>02</span>
+            <div><small data-i18n="next">NEXT</small><h3 data-i18n="softwarePrototype">Software prototype</h3><p data-i18n="softwarePrototypeText">Mobile interface, backend services, and simulated AI workflows.</p></div>
+            <b data-i18n="planned">Planned</b>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span>03</span>
+            <div><small data-i18n="future">FUTURE</small><h3 data-i18n="wearableIntegration">Wearable integration</h3><p data-i18n="wearableIntegrationText">Sensor hardware, edge processing, and real-time data transmission.</p></div>
+            <b data-i18n="future">Future</b>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span>04</span>
+            <div><small data-i18n="validation">VALIDATION</small><h3 data-i18n="clinicalResearch">Clinical research</h3><p data-i18n="clinicalResearchText">Ethical studies, safety assessment, model validation, and regulatory planning.</p></div>
+            <b data-i18n="future">Future</b>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="container trust-inner reveal">
+        <div>
+          <span class="section-index">07 — <span data-i18n="trust">Trust</span></span>
+          <h2 data-i18n="trustTitle">Responsible by design.</h2>
+        </div>
+        <div class="trust-points">
+          <div><span>01</span><strong data-i18n="privacy">Privacy first</strong><p data-i18n="privacyText">Consent-driven data handling and minimal collection principles.</p></div>
+          <div><span>02</span><strong data-i18n="humanOversight">Human oversight</strong><p data-i18n="humanOversightText">AI designed to support—not replace—qualified healthcare professionals.</p></div>
+          <div><span>03</span><strong data-i18n="clinicalValidation">Clinical validation</strong><p data-i18n="clinicalValidationText">Real-world use only after rigorous evidence and regulatory review.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-orb"></div>
+      <div class="container closing-inner reveal">
+        <span class="eyebrow"><span class="live-dot"></span><span>NeuroFusion Intelligence Platform</span></span>
+        <h2 data-i18n="closingTitle">A new layer of preventive health intelligence.</h2>
+        <p data-i18n="closingText">Created as a working concept for AI EXPO Jordan 2026.</p>
+        <a class="primary-action" href="#top"><span data-i18n="backTop">Back to top</span><i>↑</i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64"><path d="M13 33h10l4-10 7 22 6-15h11"/><path d="M22 15c-7 1-12 6-12 13 0 5 2 9 7 11-2 7 3 13 10 14 2 4 6 6 10 4V8c-7-2-13 1-15 7Z"/><path d="M42 15c7 1 12 6 12 13 0 5-2 9-7 11 2 7-3 13-10 14-2 4-6 6-10 4V8c7-2 13 1 15 7Z"/></svg>
+      </span>
+      <div><strong>NeuroFusion</strong><small>Preventive Intelligence</small></div>
+    </div>
+    <p data-i18n="footerNotice">Concept demonstration only. Not a medical device or diagnostic system.</p>
+    <span>© 2026 NeuroFusion</span>
+  </footer>
+
+  <script>
+
+const copy = {
+  ar: {
+    navVision:"الرؤية",navExperience:"التجربة",navTechnology:"التقنية",navRoadmap:"خارطة الطريق",viewDemo:"شغّل المحاكي",
+    eyebrow:"AI EXPO Jordan 2026 · نموذج عملي",hero1:"البيانات الصحية",hero2:"يجب أن تحذرنا أبكر.",
+    heroText:"تستكشف NeuroFusion طبقة جديدة من الذكاء الوقائي تربط إشارات الأجهزة القابلة للارتداء وخطوط الأساس الشخصية والذكاء الاصطناعي القابل للتفسير للوعي العصبي والقلبي.",
+    enterExperience:"ادخل التجربة",discoverVision:"اكتشف الرؤية",proof1:"مفهوم للمراقبة المستمرة",proof2:"طبقة ذكاء شخصي واحدة",proof3:"مرحلة التطوير الحالية",
+    liveIntelligence:"ذكاء صحي مباشر",stability:"الاستقرار",today:"اليوم",stable:"مستقر",personalized:"شخصي",highConfidence:"ثقة عالية",scroll:"مرر للاستكشاف",
+    vision:"الرؤية",manifestoLead:"معظم الأجهزة تعرض أرقامًا. NeuroFusion مصمم لإظهار المعنى.",
+    manifestoSub:"من خلال مقارنة الإشارات المتعددة بخط الأساس الخاص بالشخص، تهدف المنصة المقترحة إلى إظهار التغيرات الدقيقة وشرح العوامل المؤثرة ودعم الوعي الصحي المبكر.",
+    why:"لماذا",whyTitle:"المشكلة ليست نقص البيانات، بل نقص السياق.",fragmentedTitle:"إشارات متفرقة",fragmentedText:"غالبًا ما تتم مشاهدة القلب والحركة والنوم والمؤشرات العصبية بشكل منفصل.",
+    genericTitle:"حدود عامة",genericText:"قد لا تمثل الحدود العامة ما هو طبيعي لكل فرد.",lateTitle:"وعي متأخر",lateText:"قد تمر التغيرات الدقيقة دون ملاحظة قبل ظهور الأعراض.",
+    experience:"المحاكي التفاعلي",experienceTitle:"ارتدِ الساعة، شغّل سيناريو، وشاهد كيف يستجيب الذكاء.",experienceText:"نموذج قابل للتجربة يحاكي ساعة NeuroFusion وتطبيق الهاتف وتحليل الذكاء الاصطناعي ومسار الطوارئ.",
+    liveStream:"بث الحساسات المباشر",connected:"الساعة متصلة",demoProfile:"ملف تجريبي",demoUser:"مستخدم تجريبي · 34 سنة",pause:"إيقاف",guidedDemo:"عرض موجه",reset:"إعادة ضبط",
+    scenarioControls:"السيناريوهات",baseline:"خط الأساس",scenarioHelp:"اختر نمطًا محاكى. ستتغير الساعة وتحليل الذكاء وتخطيط القلب ودرجات المخاطر وسجل الأحداث معًا.",
+    normalMonitoring:"مراقبة طبيعية",normalMonitoringSub:"خط الأساس الشخصي",parkinsonPattern:"تغيّر في الحركة",parkinsonPatternSub:"محاكاة NeuralSense",seizurePattern:"نمط ما قبل النوبة",seizurePatternSub:"محاكاة AuraSense",cardiacPattern:"نظم غير منتظم",cardiacPatternSub:"محاكاة Cardio AI",emergencyFlow:"مسار الطوارئ",emergencyFlowSub:"محاكاة استجابة مقدم الرعاية",
+    whyThisChanged:"لماذا تغيّرت النتائج",monitoringActive:"المراقبة فعّالة",healthScore:"النتيجة الصحية",neuralMonitoring:"المراقبة العصبية",stabilityScore:"درجة الاستقرار",tremor:"الرعشة",gait:"ثبات المشي",balance:"التوازن",simulateChange:"حاكي التغيّر",
+    seizureAwareness:"الوعي بالنوبات",riskLevel:"مستوى الخطر",motion:"الحركة",stress:"التوتر",simulatePattern:"حاكي النمط",rhythmAnalysis:"تحليل النظم",rhythm:"النظم",simulateAlert:"حاكي التنبيه",
+    smartEmergency:"الطوارئ الذكية",emergencyReady:"وضع الطوارئ جاهز",detectingRisk:"التحقق من الخطر",sharingLocation:"مشاركة الموقع",notifyingCaregiver:"تنبيه مقدم الرعاية",preparingReport:"تجهيز التقرير",activateEmergency:"فعّل المحاكاة",
+    interactiveWatch:"نموذج ساعة تفاعلي",tapApps:"اضغط تطبيقات الساعة أو اختر سيناريو",clinicianDashboard:"لوحة الطبيب",patientOverview:"نظرة عامة على المريض",neuralScore:"عصبي",cardiacRisk:"خطر القلب",seizureRisk:"خطر النوبات",signalQuality:"جودة الإشارة",fiveSensors:"5 حساسات فعالة",
+    liveEcg:"تخطيط قلب مباشر محاكى",now:"الآن",aiReasoning:"ذكاء اصطناعي قابل للتفسير",contributingFactors:"العوامل المؤثرة",movementSignal:"إشارة الحركة",cardiacSignal:"إشارة القلب",stressSignal:"إشارة التوتر",eventLog:"سجل المحاكاة",latestFirst:"الأحدث أولًا",clear:"مسح",
+    chooseScenario:"اختر سيناريو",chooseScenarioSub:"طبيعي أو عصبي أو نوبة أو قلب أو طوارئ",watchResponse:"راقب الاستجابة",watchResponseSub:"تتغير المؤشرات والمخاطر والتخطيط والتفسير معًا",exploreApps:"استكشف تطبيقات الساعة",exploreAppsSub:"افتح NeuralSense وAuraSense وCardio AI وSOS",
+    medicalNote:"جميع القراءات والتنبيهات محاكاة للعرض فقط. NeuroFusion ليس جهازًا طبيًا ولا يقدم تشخيصًا أو خدمة طوارئ.",
+    technology:"التقنية",technologyTitle:"طبقة ذكاء واحدة، وأربع قدرات مترابطة.",
+    neuralSenseText:"طبقة مقترحة للرعشة والمشي والتوازن والحركة والأنماط العصبية طويلة المدى.",
+    neuroTwinText:"نموذج خط أساس شخصي مصمم لتعلم ما هو طبيعي لكل مستخدم.",
+    explainableText:"مؤشرات مصممة لعرض العوامل المؤثرة ومستوى الثقة والمنطق بشكل مفهوم.",
+    emergencyText:"مسار مستقبلي يربط التنبيهات والتواصل مع مقدم الرعاية والموقع والسياق الصحي الضروري.",
+    proposedArchitecture:"البنية المقترحة",architectureTitle:"من إشارات الأجهزة إلى مؤشرات قابلة للتفسير",signals:"الإشارات",processing:"المعالجة",qualityFeatures:"الجودة · الخصائص · الدمج",outputs:"المخرجات",outputsText:"اتجاهات · وعي · تقارير",
+    useCases:"حالات الاستخدام",useCasesTitle:"مصمم حول تحديات صحية ذات معنى.",parkinsonTitle:"مراقبة باركنسون",parkinsonText:"تتبع مستقبلي للرعشة والمشي والحركة والاستجابة للأدوية والتغيرات طويلة المدى.",
+    epilepsyTitle:"الوعي بالصرع",epilepsyText:"نهج متعدد الإشارات مقترح لسياق الأحداث وتنبيه مقدمي الرعاية وأبحاث الوعي بالمخاطر.",
+    cardioTitle:"ذكاء القلب",cardioText:"تحليل مستقبلي لتخطيط القلب والنظم وHRV والأكسجين والنشاط والنوم والاتجاهات السياقية.",
+    roadmap:"خارطة الطريق",roadmapTitle:"من الرؤية إلى تقنية صحية موثقة.",roadmapText:"مسار تطوير مرحلي يركز على السلامة والأدلة والابتكار المسؤول.",
+    current:"الحالي",workingDemo:"نموذج عملي",workingDemoText:"موقع تفاعلي وقصة المنتج وتجربة مستخدم محاكاة.",complete:"مكتمل",
+    next:"التالي",softwarePrototype:"نموذج برمجي",softwarePrototypeText:"واجهة هاتف وخدمات خلفية ومسارات ذكاء اصطناعي محاكاة.",planned:"مخطط",
+    future:"مستقبلي",wearableIntegration:"دمج الجهاز القابل للارتداء",wearableIntegrationText:"حساسات ومعالجة طرفية ونقل بيانات مباشر.",
+    validation:"التحقق",clinicalResearch:"بحث سريري",clinicalResearchText:"دراسات أخلاقية وتقييم السلامة والتحقق من النماذج والتخطيط التنظيمي.",
+    trust:"الثقة",trustTitle:"مسؤول من التصميم.",privacy:"الخصوصية أولًا",privacyText:"معالجة تعتمد على الموافقة ومبادئ الحد الأدنى لجمع البيانات.",
+    humanOversight:"إشراف بشري",humanOversightText:"الذكاء الاصطناعي مصمم لدعم المختصين وليس استبدالهم.",
+    clinicalValidation:"تحقق سريري",clinicalValidationText:"الاستخدام الواقعي فقط بعد الأدلة الصارمة والمراجعة التنظيمية.",
+    closingTitle:"طبقة جديدة من الذكاء الصحي الوقائي.",closingText:"تم تطويره كنموذج عملي لـ AI EXPO Jordan 2026.",backTop:"العودة للأعلى",
+    footerNotice:"عرض مفاهيمي فقط. ليس جهازًا طبيًا أو نظامًا تشخيصيًا."
+  }
+};
+
+const text = {
+  en: {
+    normal: {
+      badge:"Baseline", state:"Stable", stateClass:"state-normal", alert:false, alertLabel:"AI STATUS", alertText:"Personal baseline stable",
+      explainTitle:"Personal baseline stable",
+      factors:["Movement features within baseline","Heart rhythm remains regular","Signal quality is high"],
+      insight:"No meaningful deviation from the simulated NeuroTwin personal baseline.",
+      watchInsight:"Signals match your personal baseline.",
+      neuralTrend:"Within baseline", cardiacTrend:"Low", seizureTrend:"Low", rhythm:"Normal", motion:"Normal", stress:"Low",
+      event:"Normal monitoring restored", detail:"All simulated signals returned to baseline."
+    },
+    parkinson: {
+      badge:"Neural change", state:"Review", stateClass:"state-warning", alert:true, alertLabel:"NEURALSENSE", alertText:"Movement pattern changed",
+      explainTitle:"Movement deviation detected",
+      factors:["Tremor amplitude increased","Gait regularity decreased","Movement variability above baseline"],
+      insight:"NeuralSense detected a sustained movement deviation. The simulated result recommends trend review—not diagnosis.",
+      watchInsight:"Movement pattern differs from your personal baseline.",
+      neuralTrend:"Review trend", cardiacTrend:"Low", seizureTrend:"Low", rhythm:"Normal", motion:"Changed", stress:"Moderate",
+      event:"NeuralSense pattern detected", detail:"Tremor and gait features changed in the simulation."
+    },
+    seizure: {
+      badge:"Elevated risk", state:"Elevated", stateClass:"state-warning", alert:true, alertLabel:"AURASENSE", alertText:"Risk pattern increased",
+      explainTitle:"Multimodal risk pattern increased",
+      factors:["Heart-rate variability shifted","Unusual motion signature detected","Stress indicator increased"],
+      insight:"AuraSense detected a simulated multimodal pattern associated with increased risk awareness. Move to a safe place and contact a caregiver.",
+      watchInsight:"Move to a safe place. Consider notifying your caregiver.",
+      neuralTrend:"Changed", cardiacTrend:"Moderate", seizureTrend:"Elevated", rhythm:"Fast", motion:"Unusual", stress:"High",
+      event:"AuraSense risk pattern increased", detail:"HRV, motion, and stress indicators changed together."
+    },
+    cardiac: {
+      badge:"Cardiac alert", state:"Alert", stateClass:"state-danger", alert:true, alertLabel:"CARDIO AI", alertText:"Irregular rhythm pattern",
+      explainTitle:"Rhythm deviation detected",
+      factors:["Beat-to-beat pattern irregular","HRV dropped below baseline","Oxygen trend slightly decreased"],
+      insight:"Cardio AI detected a simulated irregular rhythm pattern. The demo escalates the event for human review.",
+      watchInsight:"Irregular rhythm pattern detected. Review recommended.",
+      neuralTrend:"Stable", cardiacTrend:"High", seizureTrend:"Low", rhythm:"Irregular", motion:"Normal", stress:"High",
+      event:"Cardio AI alert generated", detail:"Simulated rhythm irregularity and HRV reduction detected."
+    },
+    emergency: {
+      badge:"Emergency", state:"Responding", stateClass:"state-danger", alert:true, alertLabel:"SMART EMERGENCY", alertText:"Response workflow active",
+      explainTitle:"Emergency workflow activated",
+      factors:["High-risk event selected","Caregiver workflow initiated","Health context packaged for response"],
+      insight:"Smart Emergency is running a simulated response: confirm risk, attach location, notify the caregiver, and prepare a concise health report.",
+      watchInsight:"Emergency response workflow is active.",
+      neuralTrend:"Review", cardiacTrend:"High", seizureTrend:"Elevated", rhythm:"Irregular", motion:"Unusual", stress:"High",
+      event:"Emergency workflow started", detail:"Location, caregiver alert, and health report simulation initiated."
+    }
+  },
+  ar: {
+    normal: {
+      badge:"خط الأساس", state:"مستقر", stateClass:"state-normal", alert:false, alertLabel:"حالة الذكاء", alertText:"خط الأساس الشخصي مستقر",
+      explainTitle:"خط الأساس الشخصي مستقر", factors:["خصائص الحركة ضمن الخط الشخصي","نظم القلب منتظم","جودة الإشارة مرتفعة"],
+      insight:"لا يوجد انحراف مهم عن خط الأساس الشخصي المحاكى في NeuroTwin.", watchInsight:"الإشارات مطابقة لخطك الشخصي.",
+      neuralTrend:"ضمن الخط الشخصي", cardiacTrend:"منخفض", seizureTrend:"منخفض", rhythm:"طبيعي", motion:"طبيعية", stress:"منخفض",
+      event:"استعادة المراقبة الطبيعية", detail:"عادت جميع الإشارات المحاكاة إلى خط الأساس."
+    },
+    parkinson: {
+      badge:"تغيّر عصبي", state:"للمراجعة", stateClass:"state-warning", alert:true, alertLabel:"NEURALSENSE", alertText:"تغيّر نمط الحركة",
+      explainTitle:"تم رصد انحراف في الحركة", factors:["زيادة شدة الرعشة","انخفاض انتظام المشي","تباين الحركة أعلى من الخط الشخصي"],
+      insight:"رصد NeuralSense تغيرًا مستمرًا في الحركة. النتيجة المحاكاة تقترح مراجعة الاتجاه ولا تقدم تشخيصًا.", watchInsight:"نمط الحركة مختلف عن خطك الشخصي.",
+      neuralTrend:"راجع الاتجاه", cardiacTrend:"منخفض", seizureTrend:"منخفض", rhythm:"طبيعي", motion:"متغيّرة", stress:"متوسط",
+      event:"رصد NeuralSense نمطًا متغيرًا", detail:"تغيرت خصائص الرعشة والمشي في المحاكاة."
+    },
+    seizure: {
+      badge:"خطر مرتفع", state:"مرتفع", stateClass:"state-warning", alert:true, alertLabel:"AURASENSE", alertText:"ارتفاع نمط الخطر",
+      explainTitle:"ارتفاع نمط متعدد الإشارات", factors:["تغيّر HRV","رصد توقيع حركة غير معتاد","ارتفاع مؤشر التوتر"],
+      insight:"رصد AuraSense نمطًا محاكى متعدد الإشارات مرتبطًا بارتفاع الوعي بالمخاطر. انتقل لمكان آمن وتواصل مع مقدم الرعاية.", watchInsight:"انتقل لمكان آمن وفكر بتنبيه مقدم الرعاية.",
+      neuralTrend:"متغيّر", cardiacTrend:"متوسط", seizureTrend:"مرتفع", rhythm:"سريع", motion:"غير معتادة", stress:"مرتفع",
+      event:"ارتفاع نمط الخطر في AuraSense", detail:"تغيرت مؤشرات HRV والحركة والتوتر معًا."
+    },
+    cardiac: {
+      badge:"تنبيه قلبي", state:"تنبيه", stateClass:"state-danger", alert:true, alertLabel:"CARDIO AI", alertText:"نمط نظم غير منتظم",
+      explainTitle:"تم رصد انحراف في النظم", factors:["نمط ضربات غير منتظم","انخفاض HRV عن الخط الشخصي","انخفاض بسيط في اتجاه الأكسجين"],
+      insight:"رصد Cardio AI نمط نظم غير منتظم محاكى. يقوم العرض بتصعيد الحدث للمراجعة البشرية.", watchInsight:"تم رصد نظم غير منتظم. يوصى بالمراجعة.",
+      neuralTrend:"مستقر", cardiacTrend:"مرتفع", seizureTrend:"منخفض", rhythm:"غير منتظم", motion:"طبيعية", stress:"مرتفع",
+      event:"إنشاء تنبيه Cardio AI", detail:"تم رصد عدم انتظام محاكى وانخفاض HRV."
+    },
+    emergency: {
+      badge:"طوارئ", state:"جارٍ الاستجابة", stateClass:"state-danger", alert:true, alertLabel:"الطوارئ الذكية", alertText:"مسار الاستجابة فعّال",
+      explainTitle:"تم تفعيل مسار الطوارئ", factors:["اختيار حدث عالي الخطورة","بدء مسار مقدم الرعاية","تجهيز السياق الصحي للاستجابة"],
+      insight:"تنفذ Smart Emergency استجابة محاكاة: تأكيد الخطر وإرفاق الموقع وتنبيه مقدم الرعاية وتجهيز تقرير صحي مختصر.", watchInsight:"مسار الاستجابة للطوارئ فعّال.",
+      neuralTrend:"للمراجعة", cardiacTrend:"مرتفع", seizureTrend:"مرتفع", rhythm:"غير منتظم", motion:"غير معتادة", stress:"مرتفع",
+      event:"بدء مسار الطوارئ", detail:"بدأت محاكاة الموقع وتنبيه مقدم الرعاية والتقرير الصحي."
+    }
+  }
+};
+
+const scenarioData = {
+  normal:{hr:72,spo2:98,hrv:58,health:92,neural:92,tremor:9,gait:94,balance:91,seizure:8,cardiac:6,quality:96,stress:18,ecg:"normal"},
+  parkinson:{hr:78,spo2:97,hrv:51,health:74,neural:64,tremor:68,gait:58,balance:61,seizure:12,cardiac:9,quality:94,stress:49,ecg:"normal"},
+  seizure:{hr:112,spo2:95,hrv:31,health:67,neural:72,tremor:36,gait:69,balance:71,seizure:74,cardiac:28,quality:91,stress:78,ecg:"fast"},
+  cardiac:{hr:132,spo2:93,hrv:22,health:61,neural:83,tremor:13,gait:89,balance:87,seizure:18,cardiac:81,quality:93,stress:69,ecg:"irregular"},
+  emergency:{hr:126,spo2:93,hrv:24,health:55,neural:69,tremor:42,gait:61,balance:58,seizure:68,cardiac:76,quality:90,stress:86,ecg:"irregular"}
+};
+
+let language = "en";
+let currentScenario = "normal";
+let streamPaused = false;
+let guidedTimer = null;
+let liveTick = 0;
+let emergencyTimers = [];
+let logEntries = [];
+
+const $ = (id) => document.getElementById(id);
+const qs = (selector) => document.querySelector(selector);
+const qsa = (selector) => [...document.querySelectorAll(selector)];
+
+function clamp(value,min,max){return Math.max(min,Math.min(max,value))}
+function jitter(base,amount){return Math.round((base+(Math.random()-.5)*amount)*10)/10}
+function nowTime(){return new Date().toLocaleTimeString(language==="ar"?"ar-JO":"en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function localizedScenario(){return text[language][currentScenario]}
+
+function setWatchPage(target){
+  qsa(".watch-page").forEach(page=>page.classList.toggle("active",page.dataset.watchPage===target));
+  qsa(".watch-tab").forEach(btn=>btn.classList.toggle("active",btn.dataset.watchTarget===target));
+}
+
+function addLog(title, detail, level="normal"){
+  logEntries.unshift({title,detail,level,time:nowTime()});
+  logEntries = logEntries.slice(0,8);
+  renderLog();
+}
+
+function renderLog(){
+  const el=$("eventLog");
+  if(!logEntries.length){
+    el.innerHTML=`<div class="log-entry"><i></i><div><strong>${language==="ar"?"المحاكي جاهز":"Simulator ready"}</strong><small>${language==="ar"?"اختر سيناريو لبدء التجربة.":"Choose a scenario to begin."}</small></div><time>${nowTime()}</time></div>`;
+    return;
+  }
+  el.innerHTML=logEntries.map(x=>`<div class="log-entry ${x.level}"><i></i><div><strong>${x.title}</strong><small>${x.detail}</small></div><time>${x.time}</time></div>`).join("");
+}
+
+function riskLabel(value){
+  if(language==="ar") return value>=65?"مرتفع":value>=25?"متوسط":"منخفض";
+  return value>=65?"HIGH":value>=25?"MODERATE":"LOW";
+}
+
+function setProgress(id,value,invert=false){
+  const el=$(id);
+  if(el) el.style.width=`${clamp(invert?100-value:value,4,100)}%`;
+}
+
+function setReasonBars(values){
+  const rows=qsa("#reasonBars > div");
+  rows.forEach((row,index)=>{
+    const value=values[index];
+    row.querySelector("em").style.width=value+"%";
+    row.querySelector("b").textContent=value+"%";
+  });
+}
+
+function updateInterface(addEvent=true){
+  const d=scenarioData[currentScenario];
+  const t=localizedScenario();
+
+  $("scenarioBadge").textContent=t.badge;
+  $("patientState").className=`patient-state ${t.stateClass}`;
+  $("patientState").innerHTML=`<i></i><span>${t.state}</span>`;
+
+  $("watchHealthScore").textContent=d.health;
+  $("watchScoreRing").style.background=`conic-gradient(${currentScenario==="cardiac"||currentScenario==="emergency"?"#ff819e":currentScenario==="seizure"||currentScenario==="parkinson"?"#ffd27e":"var(--mint)"} 0 ${d.health}%,rgba(168,255,207,.07) ${d.health}%)`;
+  $("watchHeartRate").textContent=Math.round(d.hr);
+  $("watchSpo2").textContent=Math.round(d.spo2);
+  $("watchInsightText").textContent=t.watchInsight;
+
+  $("watchNeuralScore").textContent=d.neural;
+  $("tremorLabel").textContent=d.tremor>55?(language==="ar"?"مرتفع":"High"):d.tremor>25?(language==="ar"?"متوسط":"Moderate"):(language==="ar"?"منخفض":"Low");
+  $("gaitLabel").textContent=d.gait+"%";
+  $("balanceLabel").textContent=d.balance>80?(language==="ar"?"مستقر":"Stable"):d.balance>60?(language==="ar"?"متغيّر":"Variable"):(language==="ar"?"منخفض":"Low");
+  setProgress("tremorBar",d.tremor);
+  setProgress("gaitBar",d.gait);
+  setProgress("balanceBar",d.balance);
+
+  $("watchSeizureRisk").textContent=riskLabel(d.seizure);
+  $("watchSeizurePercent").textContent=d.seizure+"%";
+  $("riskOrbit").style.background=`conic-gradient(${d.seizure>=65?"#ff819e":d.seizure>=25?"#ffd27e":"var(--mint)"} 0 ${d.seizure}%,rgba(168,255,207,.07) ${d.seizure}%)`;
+  $("auraHrv").textContent=d.hrv+" ms";
+  $("auraMotion").textContent=t.motion;
+  $("auraStress").textContent=t.stress;
+
+  $("watchRhythm").textContent=t.rhythm;
+  $("watchHrv").textContent=d.hrv+" ms";
+
+  $("clinicalNeural").textContent=d.neural;
+  $("clinicalCardiac").textContent=d.cardiac+"%";
+  $("clinicalSeizure").textContent=d.seizure+"%";
+  $("clinicalQuality").textContent=d.quality+"%";
+  $("clinicalNeuralTrend").textContent=t.neuralTrend;
+  $("clinicalCardiacTrend").textContent=t.cardiacTrend;
+  $("clinicalSeizureTrend").textContent=t.seizureTrend;
+  $("ecgStatus").textContent=`${t.rhythm} · ${Math.round(d.hr)} BPM`;
+  $("ecgBadge").textContent=currentScenario==="normal"?"LIVE":(language==="ar"?"تنبيه محاكى":"SIMULATED ALERT");
+  $("confidenceBadge").textContent=(currentScenario==="normal"?"94":"88")+"% "+(language==="ar"?"ثقة":"confidence");
+  $("clinicalInsight").textContent=t.insight;
+  $("explainTitle").textContent=t.explainTitle;
+  $("factorList").innerHTML=t.factors.map(item=>`<li><span></span>${item}</li>`).join("");
+
+  const reasons = {
+    normal:[18,12,9],parkinson:[82,18,46],seizure:[57,66,88],cardiac:[14,93,72],emergency:[68,91,94]
+  };
+  setReasonBars(reasons[currentScenario]);
+
+  $("simWatch").classList.toggle("alerting",t.alert);
+  $("watchAlert").classList.toggle("hidden",!t.alert);
+  $("watchAlertLabel").textContent=t.alertLabel;
+  $("watchAlertText").textContent=t.alertText;
+
+  qsa(".scenario-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.scenario===currentScenario));
+
+  if(currentScenario==="parkinson") setWatchPage("neural");
+  else if(currentScenario==="seizure") setWatchPage("aura");
+  else if(currentScenario==="cardiac") setWatchPage("cardio");
+  else if(currentScenario==="emergency") setWatchPage("sos");
+  else setWatchPage("home");
+
+  if(addEvent){
+    const level=currentScenario==="cardiac"||currentScenario==="emergency"?"danger":currentScenario==="parkinson"||currentScenario==="seizure"?"warning":"normal";
+    addLog(t.event,t.detail,level);
+  }
+}
+
+function clearEmergency(){
+  emergencyTimers.forEach(clearTimeout);
+  emergencyTimers=[];
+  qsa("#sosProgress > div").forEach(x=>x.classList.remove("complete"));
+  $("sosSymbol").classList.remove("active");
+  $("sosTitle").textContent=language==="ar"?"وضع الطوارئ جاهز":"Emergency mode ready";
+  $("activateSos").disabled=false;
+}
+
+function runEmergency(){
+  currentScenario="emergency";
+  updateInterface(true);
+  setWatchPage("sos");
+  clearEmergency();
+  $("sosSymbol").classList.add("active");
+  $("sosTitle").textContent=language==="ar"?"جارٍ تنفيذ الاستجابة":"Response in progress";
+  $("activateSos").disabled=true;
+  const steps=qsa("#sosProgress > div");
+  const messages=language==="ar"
+    ?[["تم تأكيد الخطر","تحليل الإشارات عالية الخطورة."],["تم إرفاق الموقع","تمت إضافة الموقع المحاكى إلى الحدث."],["تم تنبيه مقدم الرعاية","تم إرسال ملخص الحالة المحاكى."],["التقرير جاهز","تم تجهيز تقرير صحي مختصر للمراجعة."]]
+    :[["Risk confirmed","High-risk signals reviewed."],["Location attached","Simulated location added to the event."],["Caregiver notified","Simulated status summary delivered."],["Report ready","Concise health report prepared for review."]];
+  steps.forEach((step,index)=>{
+    emergencyTimers.push(setTimeout(()=>{
+      step.classList.add("complete");
+      addLog(messages[index][0],messages[index][1],index===3?"normal":"danger");
+      if(index===3){
+        $("sosTitle").textContent=language==="ar"?"اكتملت المحاكاة":"Simulation complete";
+        $("activateSos").disabled=false;
+      }
+    },700+(index*850)));
+  });
+}
+
+function selectScenario(name){
+  clearEmergency();
+  currentScenario=name;
+  if(name==="emergency"){runEmergency();return}
+  updateInterface(true);
+}
+
+qsa(".scenario-btn").forEach(btn=>btn.addEventListener("click",()=>selectScenario(btn.dataset.scenario)));
+qsa(".watch-tab").forEach(btn=>btn.addEventListener("click",()=>setWatchPage(btn.dataset.watchTarget)));
+qsa("[data-trigger]").forEach(btn=>btn.addEventListener("click",()=>selectScenario(btn.dataset.trigger)));
+$("activateSos").addEventListener("click",runEmergency);
+
+$("resetDemo").addEventListener("click",()=>{
+  if(guidedTimer){clearInterval(guidedTimer);guidedTimer=null}
+  clearEmergency();streamPaused=false;currentScenario="normal";logEntries=[];
+  qs(".stream-status").classList.remove("paused");
+  $("pauseStream").querySelector("span:last-child").textContent=language==="ar"?"إيقاف":"Pause";
+  updateInterface(false);renderLog();addLog(language==="ar"?"تمت إعادة ضبط المحاكي":"Simulator reset",language==="ar"?"تمت استعادة خط الأساس الشخصي.":"Personal baseline restored.","normal");
+});
+
+$("pauseStream").addEventListener("click",()=>{
+  streamPaused=!streamPaused;
+  qs(".stream-status").classList.toggle("paused",streamPaused);
+  $("pauseStream").querySelector("span:last-child").textContent=streamPaused?(language==="ar"?"استئناف":"Resume"):(language==="ar"?"إيقاف":"Pause");
+  $("connectionStatus").textContent=streamPaused?(language==="ar"?"البث متوقف":"Stream paused"):(language==="ar"?"الساعة متصلة":"Watch connected");
+  addLog(streamPaused?(language==="ar"?"تم إيقاف البث":"Sensor stream paused"):(language==="ar"?"تم استئناف البث":"Sensor stream resumed"),streamPaused?(language==="ar"?"القيم ثابتة مؤقتًا.":"Values are temporarily frozen."):(language==="ar"?"عادت المحاكاة اللحظية.":"Live simulation resumed."),"normal");
+});
+
+$("guidedDemo").addEventListener("click",()=>{
+  if(guidedTimer){
+    clearInterval(guidedTimer);guidedTimer=null;
+    $("guidedDemo").querySelector("span:last-child").textContent=language==="ar"?"عرض موجه":"Guided demo";
+    return;
+  }
+  const order=["normal","parkinson","seizure","cardiac","emergency"];
+  let index=0;
+  selectScenario(order[index]);
+  $("guidedDemo").querySelector("span:last-child").textContent=language==="ar"?"إيقاف العرض":"Stop demo";
+  guidedTimer=setInterval(()=>{
+    index++;
+    if(index>=order.length){
+      clearInterval(guidedTimer);guidedTimer=null;
+      $("guidedDemo").querySelector("span:last-child").textContent=language==="ar"?"عرض موجه":"Guided demo";
+      return;
+    }
+    selectScenario(order[index]);
+  },5000);
+});
+
+$("clearLog").addEventListener("click",()=>{logEntries=[];renderLog()});
+
+function updateLiveValues(){
+  if(streamPaused)return;
+  liveTick++;
+  const d=scenarioData[currentScenario];
+  const hr=jitter(d.hr,currentScenario==="normal"?3:7);
+  const spo2=jitter(d.spo2,1);
+  $("watchHeartRate").textContent=Math.round(hr);
+  $("watchSpo2").textContent=Math.round(spo2);
+  $("ecgStatus").textContent=`${localizedScenario().rhythm} · ${Math.round(hr)} BPM`;
+  $("watchTime").textContent=new Date().toLocaleTimeString(language==="ar"?"ar-JO":"en-GB",{hour:"2-digit",minute:"2-digit"});
+  $("batteryText").textContent=(86-Math.floor(liveTick/90))+"%";
+}
+setInterval(updateLiveValues,1300);
+
+function drawEcg(canvas,compact=false){
+  const ctx=canvas.getContext("2d");
+  let phase=0;
+  function frame(){
+    const rect=canvas.getBoundingClientRect();
+    const ratio=Math.min(window.devicePixelRatio||1,2);
+    const width=Math.max(1,Math.round(rect.width*ratio));
+    const height=Math.max(1,Math.round(rect.height*ratio));
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    const w=rect.width,h=rect.height;
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle=currentScenario==="cardiac"||currentScenario==="emergency"?"rgba(255,129,158,.95)":"rgba(168,255,207,.95)";
+    ctx.lineWidth=compact?1.7:2;
+    ctx.shadowBlur=compact?7:10;
+    ctx.shadowColor=ctx.strokeStyle;
+    ctx.beginPath();
+    const speed=currentScenario==="seizure"?1.65:currentScenario==="cardiac"||currentScenario==="emergency"?1.9:1;
+    const cycle=compact?62:82;
+    const baseline=h*.55;
+    for(let x=0;x<=w;x+=1){
+      const t=((x+(phase*speed))%cycle)/cycle;
+      let y=baseline;
+      const mode=scenarioData[currentScenario].ecg;
+      if(t>.10&&t<.16)y-=Math.sin((t-.10)/.06*Math.PI)*(compact?5:8);
+      if(t>.25&&t<.29)y+=Math.sin((t-.25)/.04*Math.PI)*(compact?7:11);
+      if(t>.29&&t<.315)y-=Math.sin((t-.29)/.025*Math.PI)*(compact?30:48);
+      if(t>.315&&t<.36)y+=Math.sin((t-.315)/.045*Math.PI)*(compact?17:29);
+      if(t>.48&&t<.66)y-=Math.sin((t-.48)/.18*Math.PI)*(compact?6:10);
+      if(mode==="irregular"){
+        y+=(Math.sin(x*.23+phase*.08)*3)+(Math.sin(x*.061)*2);
+        if(t>.72&&t<.76)y-=Math.sin((t-.72)/.04*Math.PI)*(compact?18:34);
+      } else if(mode==="fast"){
+        y+=Math.sin(x*.13+phase*.06)*1.3;
+      }
+      if(compact)y+=Math.sin(x*.04+phase*.03)*.8;
+      if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    ctx.shadowBlur=0;
+    phase+=1.25;
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+drawEcg($("clinicalEcgCanvas"),false);
+drawEcg($("watchEcgCanvas"),true);
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}
+  })
+},{threshold:.12});
+qsa(".reveal").forEach(el=>observer.observe(el));
+
+const menuToggle=$("menuToggle");
+const mobilePanel=$("mobilePanel");
+menuToggle.addEventListener("click",()=>mobilePanel.classList.toggle("open"));
+mobilePanel.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>mobilePanel.classList.remove("open")));
+
+const device=$("deviceShell");
+if(device){
+  document.addEventListener("pointermove",e=>{
+    const x=(e.clientX/window.innerWidth-.5)*12;
+    const y=(e.clientY/window.innerHeight-.5)*-10;
+    device.style.transform=`rotateY(${x-8}deg) rotateX(${y+5}deg) rotateZ(-5deg)`;
+  });
+}
+
+$("langToggle").addEventListener("click",()=>{
+  language=language==="en"?"ar":"en";
+  document.documentElement.lang=language;
+  document.documentElement.dir=language==="ar"?"rtl":"ltr";
+  document.body.setAttribute("dir",document.documentElement.dir);
+  $("langToggle").textContent=language==="ar"?"English":"العربية";
+  if(language==="ar"){
+    qsa("[data-i18n]").forEach(el=>{const value=copy.ar[el.dataset.i18n];if(value)el.textContent=value});
+  }else{
+    location.reload();
+  }
+  updateInterface(false);renderLog();
+});
+
+const particleCanvas=$("particleCanvas");
+const pctx=particleCanvas.getContext("2d");
+let particles=[];
+function resizeParticles(){
+  particleCanvas.width=innerWidth*devicePixelRatio;
+  particleCanvas.height=innerHeight*devicePixelRatio;
+  particleCanvas.style.width=innerWidth+"px";
+  particleCanvas.style.height=innerHeight+"px";
+  pctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  particles=Array.from({length:Math.min(90,Math.floor(innerWidth/14))},()=>({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+.2,
+    vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,a:Math.random()*.45+.08
+  }));
+}
+function animateParticles(){
+  pctx.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of particles){
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=innerWidth;if(p.x>innerWidth)p.x=0;if(p.y<0)p.y=innerHeight;if(p.y>innerHeight)p.y=0;
+    pctx.beginPath();pctx.arc(p.x,p.y,p.r,0,Math.PI*2);pctx.fillStyle=`rgba(168,255,207,${p.a})`;pctx.fill();
+  }
+  requestAnimationFrame(animateParticles);
+}
+addEventListener("resize",resizeParticles);
+resizeParticles();animateParticles();
+
+updateInterface(false);
+renderLog();
+addLog("Live watch connected","Five simulated sensor streams are active.","normal");
+
+</script>
+</body>
+</html>
