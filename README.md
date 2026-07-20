@@ -32,6 +32,6 @@ It is **not a medical device**, does not provide medical diagnoses, and should n
 
 ## Author
 
-**Hamad Nehrawaa**
+**rawaa hamadneh**
 
 Developed for **AI EXPO Jordan 2026**.
